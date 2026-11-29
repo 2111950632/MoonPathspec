@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isSupportedCompilerVersion } from './toolchain-version.mjs';
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const moon=process.env.MOONPATHSPEC_MOON||(process.env.MOON_HOME?join(process.env.MOON_HOME,'bin',process.platform==='win32'?'moon.exe':'moon'):'moon');
 const python=process.env.MOONPATHSPEC_PYTHON||(process.platform==='win32'?'python':'python3');
@@ -17,8 +18,7 @@ function record(passed,status){
 record(false,'running');
 const version=spawnSync(moon,['version','--all'],{encoding:'utf8',timeout:15000});
 toolchain=version.stdout?.trim()||'';
-const match=version.stdout?.match(/^moonc\s+v?(\d+)\.(\d+)\.(\d+)(?:\+[\w.-]+)?(?=\s|$)/m);
-if(version.status!==0||!match||Number(match[1])===0&&(Number(match[2])<10||Number(match[2])===10&&Number(match[3])<22)){
+if(version.status!==0||!isSupportedCompilerVersion(version.stdout)){
   results.push({step:'toolchain version',exit_code:2,error:version.error?.message||version.stderr||'Unrecognized or unsupported compiler version'});
   record(false,'failed');
   console.error('A recognized moonc >= 0.10.22 is required. '+(version.error?.message||version.stderr||''));process.exit(2);
