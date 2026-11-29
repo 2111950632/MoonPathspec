@@ -17,7 +17,9 @@ export function readText(path) {
       if (total > MAX_INPUT_BYTES) throw new Error('File exceeds 16 MiB');
       chunks.push(chunk.subarray(0, count));
     }
-    return new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks, total));
+    // A leading U+FEFF can be part of a filename in a path manifest. Keep every
+    // decoded code point here; JSON callers handle an optional BOM explicitly.
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks, total));
   } finally {
     if (path !== '-') closeSync(fd);
   }

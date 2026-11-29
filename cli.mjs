@@ -2,7 +2,7 @@
 import { invoke } from './host.mjs';
 import { readText } from './io.mjs';
 
-const help = `MoonPathspec 0.2.1
+const help = `MoonPathspec 0.2.2
 Usage: node cli.mjs [select|explain|inspect] [options] -- PATTERN...
   --input FILE       JSON request manifest (use - for stdin)
   --paths FILE       UTF-8 file of candidate paths, one per line
@@ -25,7 +25,18 @@ No patterns means the caller prefix's file set. Exit: 0 success, 2 error.
 `;
 
 let json = false;
-try {
+// Stream write failures arrive asynchronously and do not reach the surrounding
+// try/catch. Keep the documented host-error exit code even for a closed pipe.
+process.stderr.on('error', () => { process.exitCode = 2; });
+process.stdout.on('error', error => {
+  process.exitCode = 2;
+  process.stderr.write(`moonpathspec: Cannot write stdout: ${error.message}\n`);
+});
+function readJson(path) {
+  const text = readText(path);
+  return JSON.parse(text.startsWith('\uFEFF') ? text.slice(1) : text);
+}
+function run() {
   const args = process.argv.slice(2);
   let command = 'select', input, pathsFile, attrsFile, limitsFile, prefix;
   const cliOptions = {};
@@ -41,8 +52,8 @@ try {
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (arg === '--') { patterns.push(...args.slice(i + 1)); break; }
-    if (arg === '--help') { process.stdout.write(help); process.exit(0); }
-    if (arg === '--version') { process.stdout.write('0.2.1\n'); process.exit(0); }
+    if (arg === '--help') { process.stdout.write(help); return; }
+    if (arg === '--version') { process.stdout.write('0.2.2\n'); return; }
     if (modeFlags.has(arg)) {
       const [name, value] = modeFlags.get(arg);
       cliOptions[name] = value;
@@ -67,7 +78,7 @@ try {
     else patterns.push(arg);
   }
   if ([input, pathsFile, attrsFile, limitsFile].filter(x => x === '-').length > 1) throw new Error('stdin may only be read once');
-  const request = input ? JSON.parse(readText(input)) : { patterns: [], paths: [] };
+  const request = input ? readJson(input) : { patterns: [], paths: [] };
   if (!request || typeof request !== 'object' || Array.isArray(request)) throw new Error('Input must be a JSON request object');
   request.command = command;
   if (patterns.length) request.patterns = patterns;
@@ -82,8 +93,8 @@ try {
     else request.paths = [...request.paths, ...paths];
   }
   if (prefix !== undefined) request.prefix = prefix;
-  if (attrsFile) request.attributes = JSON.parse(readText(attrsFile));
-  if (limitsFile) request.limits = JSON.parse(readText(limitsFile));
+  if (attrsFile) request.attributes = readJson(attrsFile);
+  if (limitsFile) request.limits = readJson(limitsFile);
   if (Object.keys(cliOptions).length) {
     if (request.options !== undefined && (!request.options || typeof request.options !== 'object' || Array.isArray(request.options))) throw new Error('Input options must be an object');
     request.options = { ...request.options, ...cliOptions };
@@ -104,7 +115,8 @@ try {
     if (response.selected.length) process.stdout.write(response.selected.join(separator) + separator);
   }
   process.exitCode = response.exit_code;
-} catch (error) {
+}
+try { run(); } catch (error) {
   if (json) process.stdout.write(JSON.stringify({ schema_version: 1, exit_code: 2, selected: [], error: { code: 'host_error', message: error.message } }) + '\n');
   else process.stderr.write(`moonpathspec: ${error.message}\n`);
   process.exitCode = 2;
