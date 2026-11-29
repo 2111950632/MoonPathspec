@@ -39,7 +39,9 @@ terms for fdlibm, v8, Go, musl/Arm and FreeBSD-derived code. We preserve the
 complete notice conservatively rather than claim that every listed component
 is linked into this project's compiled output. Component-specific terms apply
 only where the relevant component is actually included. The project license
-does not replace those terms. Revisit these notices when upgrading the SDK.
+does not replace those terms. Revisit these notices when upgrading the SDK. The official
+1.0.0-rc1+3c0520448 SDK was also checked on 2026-11-29: its core NOTICE is
+byte-identical and has the same SHA-256 as this preserved copy.
 
 Both the Mooncakes source package and the standalone Node distribution retain
 `LICENSE`, `NOTICE`, `THIRD_PARTY.md` and `MOONBIT_CORE_NOTICE`. Distribution

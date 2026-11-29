@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "kind": "published-release-and-independent-registry-consumption",
+  "client_date": "2026-11-29",
+  "module": "2111950632/moonpathspec",
+  "version": "0.2.2",
+  "publisher_account": "2111950632",
+  "registry_url": "https://mooncakes.io/docs/2111950632/moonpathspec%400.2.2",
+  "manifest_url": "https://mooncakes.io/api/v0/manifest/2111950632/moonpathspec@0.2.2",
+  "publication": {
+    "command": "moon publish",
+    "exit_code": 0,
+    "server_status": "200 OK",
+    "created_at": "2026-11-29T19:18:58.204389+08:00",
+    "source_commit": "cc0200598c9402bcb60d0e610a59156ceffc8df0",
+    "archive_sha256": "6b9a0ffe235b39b4679599b0ac37cadb0a3fa9ebd80491525bfe1f05b8a8922b",
+    "registry_checksum": "6b9a0ffe235b39b4679599b0ac37cadb0a3fa9ebd80491525bfe1f05b8a8922b",
+    "archive_matches_registry_checksum": true,
+    "yanked": false,
+    "registry_build_status": "success"
+  },
+  "independent_registry_consumer": {
+    "new_sibling_project": true,
+    "workspace_or_ancestor_workspace_present": false,
+    "local_dependency_override": false,
+    "dependency_origin": "Official Mooncakes registry; actual CLI download confirmed",
+    "toolchain": "moonc v1.0.0-rc1+3c0520448 (2026-11-26)",
+    "initial_environment": "MOON_REGISTRY_API=1",
+    "initial_js_passed": 9,
+    "initial_wasm_gc_passed": 9,
+    "default_cli_recheck": {
+      "MOON_REGISTRY_API": "unset",
+      "refresh": "moon update succeeded; registry index cloned",
+      "js_passed": 9,
+      "wasm_gc_passed": 9,
+      "failed": 0,
+      "reuses_real_downloaded_registry_cache": true
+    },
+    "downloaded_native_example": {
+      "commands": [
+        "moon run examples/api --target js --deny-warn",
+        "moon run examples/api --target wasm-gc --deny-warn"
+      ],
+      "both_passed": true,
+      "expected_output": [
+        "docs/a[draft].txt",
+        "LICENSE",
+        "docs/internal[draft].txt: excluded_by_pattern"
+      ]
+    },
+    "test_fixture": "tests/registry_consumer.mbt.fixture",
+    "test_fixture_sha256": "4addbdb561465ca891c6216e3259249503000d4b18af8b3450a28dc2290b2e46",
+    "module_manifest": "name = \"moonpathspec-validation/registry-consumer\"\nversion = \"0.1.0\"\nimport { \"2111950632/moonpathspec@0.2.2\" }\n",
+    "package_manifest": "import { \"2111950632/moonpathspec\", \"moonbitlang/core/json\" } for \"test\"\n"
+  },
+  "source_comparison": {
+    "scope": "Every file in the actual published archive, including MoonBit core/example/manifests/interfaces, CLI, tests, documentation and license notices. Repository documentation may be updated after publication without changing this immutable archive.",
+    "files_compared": 91,
+    "all_compared_files_identical": true,
+    "files": [
+      {
+        "file": "AGENTS.md",
+        "archive_sha256": "983bece112ad00967d54d869bee7a7c01e3a19535310cba1d0f16786a0e094b0",
+        "downloaded_sha256": "983bece112ad00967d54d869bee7a7c01e3a19535310cba1d0f16786a0e094b0",
+        "identical": true
+      },
+      {
+        "file": "CHANGELOG.md",
+        "archive_sha256": "861f3ccfb17699e82d07fee774de859ba98c48480d6354e7a9a0b8a38074d6aa",
+        "downloaded_sha256": "861f3ccfb17699e82d07fee774de859ba98c48480d6354e7a9a0b8a38074d6aa",
+        "identical": true
+      },
+      {
+        "file": "cli.mjs",
+        "archive_sha256": "cfe74bac16c5ea85691c26e2b15dbfe651e731d649cf31081bc65d1a3689aeb0",
+        "downloaded_sha256": "cfe74bac16c5ea85691c26e2b15dbfe651e731d649cf31081bc65d1a3689aeb0",
+        "identical": true
+      },
+      {
+        "file": "cmd/bridge/main.mbt",
+        "archive_sha256": "805f59778d31867160d31294f09ba94ac8943bd9ad2b0713c298914d45950a45",
+        "downloaded_sha256": "805f59778d31867160d31294f09ba94ac8943bd9ad2b0713c298914d45950a45",
+        "identical": true
+      },
+      {
+        "file": "cmd/bridge/moon.pkg",
+        "archive_sha256": "d8f7e78e880622905ba4ced43ae7b7ddcbff576c6390d39c4301ac5676cefd0c",
+        "downloaded_sha256": "d8f7e78e880622905ba4ced43ae7b7ddcbff576c6390d39c4301ac5676cefd0c",
+        "identical": true
+      },
+      {
+        "file": "cmd/bridge/pkg.generated.mbti",
+        "archive_sha256": "08dcd414a79ca29dc28d1f02e476b50489061dbd39a0f61f1a9ef9f7e7544e92",
+        "downloaded_sha256": "08dcd414a79ca29dc28d1f02e476b50489061dbd39a0f61f1a9ef9f7e7544e92",
+        "identical": true
+      },
+      {
+        "file": "docs/COMPATIBILITY.md",
+        "archive_sha256": "27ae088f3e2f852375bbf62d4f47009f190f1626a88edbffbcdc75c9a153a52d",
+        "downloaded_sha256": "27ae088f3e2f852375bbf62d4f47009f190f1626a88edbffbcdc75c9a153a52d",
+        "identical": true
+      },
+      {
+        "file": "docs/ECOSYSTEM.md",
+        "archive_sha256": "577efa63cfc813b03c439d213770f89d45653324ab1ca4d50313ce2a90166f5d",
+        "downloaded_sha256": "577efa63cfc813b03c439d213770f89d45653324ab1ca4d50313ce2a90166f5d",
+        "identical": true
+      },
+      {
+        "file": "evidence/github-validation-0.1.0.json",
+        "archive_sha256": "586346a921ace774654c22aff44a743d98d13bb5d1aa506906e19738142725a3",
+        "downloaded_sha256": "586346a921ace774654c22aff44a743d98d13bb5d1aa506906e19738142725a3",
+        "identical": true
+      },
+      {
+        "file": "evidence/github-validation-0.1.1.json",
+        "archive_sha256": "cdf19e47aec79422c826d2319ad0cf79ff31b7db94a08a7a240b4c3cdf1aeac0",
+        "downloaded_sha256": "cdf19e47aec79422c826d2319ad0cf79ff31b7db94a08a7a240b4c3cdf1aeac0",
+        "identical": true
+      },
+      {
+        "file": "evidence/github-validation-0.2.1.json",
+        "archive_sha256": "119159bf507f8f78a8fdef4f97a53d6d0f706d7df22c08a9d52508207772e754",
+        "downloaded_sha256": "119159bf507f8f78a8fdef4f97a53d6d0f706d7df22c08a9d52508207772e754",
+        "identical": true
+      },
+      {
+        "file": "evidence/github-validation-0.2.2.json",
+        "archive_sha256": "e9a28c53a0d3b0c326fc50e43e6304432bb612fd4404d392188cc5b322f265fa",
+        "downloaded_sha256": "e9a28c53a0d3b0c326fc50e43e6304432bb612fd4404d392188cc5b322f265fa",
+        "identical": true
+      },
+      {
+        "file": "evidence/mooncakes-validation-0.1.0.json",
+        "archive_sha256": "730b51a75b26d0753e2f3b735a87dac8f4bf2080ffec3c0d217f445eef5e1c91",
+        "downloaded_sha256": "730b51a75b26d0753e2f3b735a87dac8f4bf2080ffec3c0d217f445eef5e1c91",
+        "identical": true
+      },
+      {
+        "file": "evidence/mooncakes-validation-0.1.1.json",
+        "archive_sha256": "39b88bd8dfbaecaae6e1ff2132267d560e1c058bcbea6282fc86f9f74ea20e90",
+        "downloaded_sha256": "39b88bd8dfbaecaae6e1ff2132267d560e1c058bcbea6282fc86f9f74ea20e90",
+        "identical": true
+      },
+      {
+        "file": "evidence/mooncakes-validation-0.2.0.json",
+        "archive_sha256": "aef8e8335e1ee4c94cd01c399b2c28a04b919e59f3cc8b3415f9b08dc89681d1",
+        "downloaded_sha256": "aef8e8335e1ee4c94cd01c399b2c28a04b919e59f3cc8b3415f9b08dc89681d1",
+        "identical": true
+      },
+      {
+        "file": "evidence/mooncakes-validation-0.2.1.json",
+        "archive_sha256": "515b85d8e9e07d07a385cc7c6e50c67775683927593e95bcecae4fa4ea4a149b",
+        "downloaded_sha256": "515b85d8e9e07d07a385cc7c6e50c67775683927593e95bcecae4fa4ea4a149b",
+        "identical": true
+      },
+      {
+        "file": "evidence/validation-0.1.0.json",
+        "archive_sha256": "15bacb775825211423117750a7b6ee6124a4fc4e191a4cd2480223568df97928",
+        "downloaded_sha256": "15bacb775825211423117750a7b6ee6124a4fc4e191a4cd2480223568df97928",
+        "identical": true
+      },
+      {
+        "file": "evidence/validation-0.1.1.json",
+        "archive_sha256": "19894d15de07fed52d9d91d0e6c0760ae0e3555c28186068e09e81471bfdcfde",
+        "downloaded_sha256": "19894d15de07fed52d9d91d0e6c0760ae0e3555c28186068e09e81471bfdcfde",
+        "identical": true
+      },
+      {
+        "file": "evidence/validation-0.2.0.json",
+        "archive_sha256": "a445b374df9c3df8806742ca52fbc00b3337eb03120ba00dabf4f552a83e5bbf",
+        "downloaded_sha256": "a445b374df9c3df8806742ca52fbc00b3337eb03120ba00dabf4f552a83e5bbf",
+        "identical": true
+      },
+      {
+        "file": "evidence/validation-0.2.1.json",
+        "archive_sha256": "59581f5c2c9d78db951dd03f177bd6f7f021ba2f4b720be85d4700c1f18361ee",
+        "downloaded_sha256": "59581f5c2c9d78db951dd03f177bd6f7f021ba2f4b720be85d4700c1f18361ee",
+        "identical": true
+      },
+      {
+        "file": "evidence/validation-0.2.2.json",
+        "archive_sha256": "c300877e1f602d7d7aaa34b29ad73ad06ec827cc36526c8ad826ca6c3e6861fd",
+        "downloaded_sha256": "c300877e1f602d7d7aaa34b29ad73ad06ec827cc36526c8ad826ca6c3e6861fd",
+        "identical": true
+      },
+      {
+        "file": "examples/api/main.mbt",
+        "archive_sha256": "f734ecd300c7eb38d308282b507ea12284022f609a9bfb15c14e6cb93a76f1d5",
+        "downloaded_sha256": "f734ecd300c7eb38d308282b507ea12284022f609a9bfb15c14e6cb93a76f1d5",
+        "identical": true
+      },
+      {
+        "file": "examples/api/moon.pkg",
+        "archive_sha256": "de4ca83ff2b6a4fee26aa4b615eba171192a66de01bc1b95a15e9a776c4c41e2",
+        "downloaded_sha256": "de4ca83ff2b6a4fee26aa4b615eba171192a66de01bc1b95a15e9a776c4c41e2",
+        "identical": true
+      },
+      {
+        "file": "examples/api/pkg.generated.mbti",
+        "archive_sha256": "add2aa457705acff01b218402fd0ca118575ecf82f433487e148c0ba343865c3",
+        "downloaded_sha256": "add2aa457705acff01b218402fd0ca118575ecf82f433487e148c0ba343865c3",
+        "identical": true
+      },
+      {
+        "file": "examples/attributes.json",
+        "archive_sha256": "4074ad105932776fc30c1bd4f3aa9ea1ef6715b3ceef2d552491c4785686f713",
+        "downloaded_sha256": "4074ad105932776fc30c1bd4f3aa9ea1ef6715b3ceef2d552491c4785686f713",
+        "identical": true
+      },
+      {
+        "file": "examples/ci-package/attribute-states.json",
+        "archive_sha256": "8183b9eb0477ac8bf4f80c077f4b327a9a26d3aafe852be44554c7eb3e06a319",
+        "downloaded_sha256": "8183b9eb0477ac8bf4f80c077f4b327a9a26d3aafe852be44554c7eb3e06a319",
+        "identical": true
+      },
+      {
+        "file": "examples/ci-package/expected.json",
+        "archive_sha256": "614b14a6e2feb7aad2fdc20d745f9d87c4aafaa1150ab799e550e97aee912fee",
+        "downloaded_sha256": "614b14a6e2feb7aad2fdc20d745f9d87c4aafaa1150ab799e550e97aee912fee",
+        "identical": true
+      },
+      {
+        "file": "examples/ci-package/literal-prefix.json",
+        "archive_sha256": "a79014009d23616c70a247386cb23c51401c009bacc04eabb592636211c7afa5",
+        "downloaded_sha256": "a79014009d23616c70a247386cb23c51401c009bacc04eabb592636211c7afa5",
+        "identical": true
+      },
+      {
+        "file": "examples/ci-package/README.md",
+        "archive_sha256": "cedadac6bc4cd9cbb10d9a35ceae3204833663a87373223a9b820405c6e31e24",
+        "downloaded_sha256": "cedadac6bc4cd9cbb10d9a35ceae3204833663a87373223a9b820405c6e31e24",
+        "identical": true
+      },
+      {
+        "file": "examples/ci-package/release.json",
+        "archive_sha256": "fba8c205fc51364677b359feaeaf21c49a51182f65b4108222fcd3388cfa8456",
+        "downloaded_sha256": "fba8c205fc51364677b359feaeaf21c49a51182f65b4108222fcd3388cfa8456",
+        "identical": true
+      },
+      {
+        "file": "examples/ci-package/run.mjs",
+        "archive_sha256": "9ddfe3ade440ad349feab01a1dc82b3767a7458ad6d64630e31b9f4c754fd14c",
+        "downloaded_sha256": "9ddfe3ade440ad349feab01a1dc82b3767a7458ad6d64630e31b9f4c754fd14c",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/01-escaped-brackets.json",
+        "archive_sha256": "ddc1920be5998b4aefcd308f6ff8d543c7c9e3ace419aee032c8139a9f101663",
+        "downloaded_sha256": "ddc1920be5998b4aefcd308f6ff8d543c7c9e3ace419aee032c8139a9f101663",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/02-glob-plus-escaped-brackets.json",
+        "archive_sha256": "7979508cca3d18a37fda2352b70a8e2c484fb6bf2c15add4da0f99c4141f5a40",
+        "downloaded_sha256": "7979508cca3d18a37fda2352b70a8e2c484fb6bf2c15add4da0f99c4141f5a40",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/03-default-plus-escaped-brackets.json",
+        "archive_sha256": "60819894d40e59b75be12a70231b5cfbcab79f708009ea5fb1a2586554c9a747",
+        "downloaded_sha256": "60819894d40e59b75be12a70231b5cfbcab79f708009ea5fb1a2586554c9a747",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/04-escaped-question-and-star.json",
+        "archive_sha256": "107f2217a48561fb7ba79c2e21eef97be65c2efa038dad117ac6707c09b45b28",
+        "downloaded_sha256": "107f2217a48561fb7ba79c2e21eef97be65c2efa038dad117ac6707c09b45b28",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/05-wildcard-then-escaped-specials.json",
+        "archive_sha256": "a1e61eb7e2dc4ad1d7664a8854fa44209ec3464d95027f9a5ea3c76aae3e10e5",
+        "downloaded_sha256": "a1e61eb7e2dc4ad1d7664a8854fa44209ec3464d95027f9a5ea3c76aae3e10e5",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/06-literal-glob-exclude.json",
+        "archive_sha256": "167d61d7b5dcb0b3643b44582636fd3ce600bb9265493eb7367081c9b2e92475",
+        "downloaded_sha256": "167d61d7b5dcb0b3643b44582636fd3ce600bb9265493eb7367081c9b2e92475",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/07-prefix-top-attributes.json",
+        "archive_sha256": "bb70f1d58fc8f334f16ab49b8358853ea2de33020b8af74f2f6fb1592780a1fd",
+        "downloaded_sha256": "bb70f1d58fc8f334f16ab49b8358853ea2de33020b8af74f2f6fb1592780a1fd",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/08-prefix-relative-attributes.json",
+        "archive_sha256": "5b354a09e97ec106e23f18bb7f9366d0f00d08e71aa5dc7726f702aa7343e365",
+        "downloaded_sha256": "5b354a09e97ec106e23f18bb7f9366d0f00d08e71aa5dc7726f702aa7343e365",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/09-malformed-bracket-fallback.json",
+        "archive_sha256": "62296b6ec9606e90487db209379ed55509811d3d1b7e8a1ef90b5ed721d19434",
+        "downloaded_sha256": "62296b6ec9606e90487db209379ed55509811d3d1b7e8a1ef90b5ed721d19434",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/10-raw-exact-plus-wildcard.json",
+        "archive_sha256": "ff2fa6ce78975bec360620f12c62aaf0d8cbb2380339c73b60b72cc8372563c1",
+        "downloaded_sha256": "ff2fa6ce78975bec360620f12c62aaf0d8cbb2380339c73b60b72cc8372563c1",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/11-descending-range.json",
+        "archive_sha256": "ce791b737ee3f2936a3f6d1bac44cbdc2bf565b73374fb383da5c68a12f2a6ef",
+        "downloaded_sha256": "ce791b737ee3f2936a3f6d1bac44cbdc2bf565b73374fb383da5c68a12f2a6ef",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/12-dangling-escape.json",
+        "archive_sha256": "1ed24538ec129e68d33c2365a7471400398d7865a4a769d807e20022dfb6398e",
+        "downloaded_sha256": "1ed24538ec129e68d33c2365a7471400398d7865a4a769d807e20022dfb6398e",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/13-windows-preprocessing.json",
+        "archive_sha256": "ff4aa56b900e83123cddbdad9fd7b8319660eb478af4bb8f4bbcb5a4271bf0b5",
+        "downloaded_sha256": "ff4aa56b900e83123cddbdad9fd7b8319660eb478af4bb8f4bbcb5a4271bf0b5",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/expected.json",
+        "archive_sha256": "0147bea9bede669764939e25413a8afc63b4b286476ef77d1f89d7ba6091ba49",
+        "downloaded_sha256": "0147bea9bede669764939e25413a8afc63b4b286476ef77d1f89d7ba6091ba49",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/README.md",
+        "archive_sha256": "250d304de18d5b6e57152e1327b9f1ca0e89d97d7fda793a1e2f10814d9751aa",
+        "downloaded_sha256": "250d304de18d5b6e57152e1327b9f1ca0e89d97d7fda793a1e2f10814d9751aa",
+        "identical": true
+      },
+      {
+        "file": "examples/escaped-pathspec/run.mjs",
+        "archive_sha256": "3840fa74f6d6c86e2b66fe59bf6ee1186ef2997b21dcbd6e7e19d6b0ac708eed",
+        "downloaded_sha256": "3840fa74f6d6c86e2b66fe59bf6ee1186ef2997b21dcbd6e7e19d6b0ac708eed",
+        "identical": true
+      },
+      {
+        "file": "examples/files.json",
+        "archive_sha256": "59f7b0d9f6ef02d8bd9ddc63e9c42030888ea66b6f66195daf1120521c2d3ed1",
+        "downloaded_sha256": "59f7b0d9f6ef02d8bd9ddc63e9c42030888ea66b6f66195daf1120521c2d3ed1",
+        "identical": true
+      },
+      {
+        "file": "examples/literal.json",
+        "archive_sha256": "e444cb37632428ef784474c9aee667e8f28fa841e417e214f94bf3887e12658a",
+        "downloaded_sha256": "e444cb37632428ef784474c9aee667e8f28fa841e417e214f94bf3887e12658a",
+        "identical": true
+      },
+      {
+        "file": "glob.mbt",
+        "archive_sha256": "025736b6e2145bc7001b1cb91bf2ed3191836c7ab2ede0f7e91540ea7bdd9410",
+        "downloaded_sha256": "025736b6e2145bc7001b1cb91bf2ed3191836c7ab2ede0f7e91540ea7bdd9410",
+        "identical": true
+      },
+      {
+        "file": "glob_wbtest.mbt",
+        "archive_sha256": "197829f4134bae928831cfde7d38f4e88442b08710f789ca828313ec1904e906",
+        "downloaded_sha256": "197829f4134bae928831cfde7d38f4e88442b08710f789ca828313ec1904e906",
+        "identical": true
+      },
+      {
+        "file": "host.mjs",
+        "archive_sha256": "967be11516fe4db9f0b1d530857a589d689404c964cef268192d6c69bb2bda38",
+        "downloaded_sha256": "967be11516fe4db9f0b1d530857a589d689404c964cef268192d6c69bb2bda38",
+        "identical": true
+      },
+      {
+        "file": "io.mjs",
+        "archive_sha256": "d37cf2b5bed2b2f351a1f8a557814d153b3c645012132370c3992230b972265e",
+        "downloaded_sha256": "d37cf2b5bed2b2f351a1f8a557814d153b3c645012132370c3992230b972265e",
+        "identical": true
+      },
+      {
+        "file": "LICENSE",
+        "archive_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "downloaded_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "identical": true
+      },
+      {
+        "file": "model.mbt",
+        "archive_sha256": "31c6d2381227b82bb5a1bc481b29481016702e8924165cb75ec546f6f36a1fa1",
+        "downloaded_sha256": "31c6d2381227b82bb5a1bc481b29481016702e8924165cb75ec546f6f36a1fa1",
+        "identical": true
+      },
+      {
+        "file": "moon.mod",
+        "archive_sha256": "1785bff616d6011a8fd65554c710f36ec2fcc87fb452722812116bd544c70b6e",
+        "downloaded_sha256": "1785bff616d6011a8fd65554c710f36ec2fcc87fb452722812116bd544c70b6e",
+        "identical": true
+      },
+      {
+        "file": "moon.pkg",
+        "archive_sha256": "37d23ac502480bbe3be72ebe979f5cb733b9fcff24efd741ebb44e24256b6464",
+        "downloaded_sha256": "37d23ac502480bbe3be72ebe979f5cb733b9fcff24efd741ebb44e24256b6464",
+        "identical": true
+      },
+      {
+        "file": "MOONBIT_CORE_NOTICE",
+        "archive_sha256": "a20a618afc132a32e340f567fc2fb4296cfbefda7284422b6085afcd394e478d",
+        "downloaded_sha256": "a20a618afc132a32e340f567fc2fb4296cfbefda7284422b6085afcd394e478d",
+        "identical": true
+      },
+      {
+        "file": "NOTICE",
+        "archive_sha256": "defe242ed0bde0dc5be9e8067bdfa216709a23a4ffd493049eff8628a5f62cc2",
+        "downloaded_sha256": "defe242ed0bde0dc5be9e8067bdfa216709a23a4ffd493049eff8628a5f62cc2",
+        "identical": true
+      },
+      {
+        "file": "package.json",
+        "archive_sha256": "c46b13026055ca17fb58d39b086a81608143b75c604ebca015010aa1ef041f4b",
+        "downloaded_sha256": "c46b13026055ca17fb58d39b086a81608143b75c604ebca015010aa1ef041f4b",
+        "identical": true
+      },
+      {
+        "file": "parser.mbt",
+        "archive_sha256": "5ddfa9efe3f66370ec549e8e7b8d3dbdadc2c8c33d298a691dd0e3e927d2f1cd",
+        "downloaded_sha256": "5ddfa9efe3f66370ec549e8e7b8d3dbdadc2c8c33d298a691dd0e3e927d2f1cd",
+        "identical": true
+      },
+      {
+        "file": "parser_wbtest.mbt",
+        "archive_sha256": "b98c4f4b2c497213cbf9619fc2d602af41c90977a98804196d8c479d3c734b73",
+        "downloaded_sha256": "b98c4f4b2c497213cbf9619fc2d602af41c90977a98804196d8c479d3c734b73",
+        "identical": true
+      },
+      {
+        "file": "pkg.generated.mbti",
+        "archive_sha256": "706bede577ff6e7c780189ba41126bbba0841b9afdd0b68818c613177d514cfb",
+        "downloaded_sha256": "706bede577ff6e7c780189ba41126bbba0841b9afdd0b68818c613177d514cfb",
+        "identical": true
+      },
+      {
+        "file": "protocol.mbt",
+        "archive_sha256": "2e475268ef9d83518eb0fbc257bbd2d88bd55a7563702a2cd6fe8a95c957c40f",
+        "downloaded_sha256": "2e475268ef9d83518eb0fbc257bbd2d88bd55a7563702a2cd6fe8a95c957c40f",
+        "identical": true
+      },
+      {
+        "file": "protocol_wbtest.mbt",
+        "archive_sha256": "226b679ce8313f50db075e550abfdf029cda980aad413b40c56a5d20a434a5b3",
+        "downloaded_sha256": "226b679ce8313f50db075e550abfdf029cda980aad413b40c56a5d20a434a5b3",
+        "identical": true
+      },
+      {
+        "file": "public_methods.mbt",
+        "archive_sha256": "3860b5ed0c9051ef43bb1d35b21cc15c7b29793846f821ed507ac26ff2aee0e1",
+        "downloaded_sha256": "3860b5ed0c9051ef43bb1d35b21cc15c7b29793846f821ed507ac26ff2aee0e1",
+        "identical": true
+      },
+      {
+        "file": "README.md",
+        "archive_sha256": "03b770f2cee06704187cc82594cd81513598d45e4adcfa41060d1f3c91e6d7c1",
+        "downloaded_sha256": "03b770f2cee06704187cc82594cd81513598d45e4adcfa41060d1f3c91e6d7c1",
+        "identical": true
+      },
+      {
+        "file": "scripts/build-reference-git.sh",
+        "archive_sha256": "187cd62cb4c59e9e90206338eb163dafbc534e49a11aa54dc44fdbbcb33af095",
+        "downloaded_sha256": "187cd62cb4c59e9e90206338eb163dafbc534e49a11aa54dc44fdbbcb33af095",
+        "identical": true
+      },
+      {
+        "file": "scripts/check-consumer.py",
+        "archive_sha256": "5a1b0b1fbb897c815f986ea52f76d32089c26e0d2bc761c1ef128ee79eda199f",
+        "downloaded_sha256": "5a1b0b1fbb897c815f986ea52f76d32089c26e0d2bc761c1ef128ee79eda199f",
+        "identical": true
+      },
+      {
+        "file": "scripts/check-dist.mjs",
+        "archive_sha256": "3fa1c3d671bfdbbad00328e8a4c2fa0a280b10a741f8744807d83a62e8995b8d",
+        "downloaded_sha256": "3fa1c3d671bfdbbad00328e8a4c2fa0a280b10a741f8744807d83a62e8995b8d",
+        "identical": true
+      },
+      {
+        "file": "scripts/check-interface.mjs",
+        "archive_sha256": "2d77a9bc57709a8c7b766177d339a21ce1297940836db8841b3852d20744a67f",
+        "downloaded_sha256": "2d77a9bc57709a8c7b766177d339a21ce1297940836db8841b3852d20744a67f",
+        "identical": true
+      },
+      {
+        "file": "scripts/check-release.mjs",
+        "archive_sha256": "9238519d37a76c9a3a35cd0887b3664c6c62df042deafc0123e1f0c63c27439e",
+        "downloaded_sha256": "9238519d37a76c9a3a35cd0887b3664c6c62df042deafc0123e1f0c63c27439e",
+        "identical": true
+      },
+      {
+        "file": "scripts/count-source.mjs",
+        "archive_sha256": "640745f5349481759c044cad3b3b536eb366045bf405a3f8c14418c3b93cb4cb",
+        "downloaded_sha256": "640745f5349481759c044cad3b3b536eb366045bf405a3f8c14418c3b93cb4cb",
+        "identical": true
+      },
+      {
+        "file": "scripts/package.mjs",
+        "archive_sha256": "34f779e18f32923c08991abd153cf14e61448707df38a42348c64b8c4292cd6f",
+        "downloaded_sha256": "34f779e18f32923c08991abd153cf14e61448707df38a42348c64b8c4292cd6f",
+        "identical": true
+      },
+      {
+        "file": "scripts/request.mjs",
+        "archive_sha256": "34e10ca6e2904645abc1333fdcfe9a977b0fbf95b6188b45086821bc510d840d",
+        "downloaded_sha256": "34e10ca6e2904645abc1333fdcfe9a977b0fbf95b6188b45086821bc510d840d",
+        "identical": true
+      },
+      {
+        "file": "scripts/toolchain-version.mjs",
+        "archive_sha256": "45e0d48cb248d3b7e3ad867f576c58782e38ff1315d290ff5db89145713cf28a",
+        "downloaded_sha256": "45e0d48cb248d3b7e3ad867f576c58782e38ff1315d290ff5db89145713cf28a",
+        "identical": true
+      },
+      {
+        "file": "scripts/verify.mjs",
+        "archive_sha256": "0558c0115bf0abe5d8e4ceb6a9789013a3e1ed7413663f0986c41728f585accc",
+        "downloaded_sha256": "0558c0115bf0abe5d8e4ceb6a9789013a3e1ed7413663f0986c41728f585accc",
+        "identical": true
+      },
+      {
+        "file": "selector.mbt",
+        "archive_sha256": "e6d5b4930fbde1dc485488afb53480c02fcd651577d986bb4d2ebf35d6aab703",
+        "downloaded_sha256": "e6d5b4930fbde1dc485488afb53480c02fcd651577d986bb4d2ebf35d6aab703",
+        "identical": true
+      },
+      {
+        "file": "selector_wbtest.mbt",
+        "archive_sha256": "bb61176e10623fa7650ffd6382088f69624a970186ccf09190ef659972c0e10d",
+        "downloaded_sha256": "bb61176e10623fa7650ffd6382088f69624a970186ccf09190ef659972c0e10d",
+        "identical": true
+      },
+      {
+        "file": "tests/distribution.mjs",
+        "archive_sha256": "850eb3ef671c1ece67ecbf9300a4210744658241b66fdc9dfa397dfdbc9b4fdc",
+        "downloaded_sha256": "850eb3ef671c1ece67ecbf9300a4210744658241b66fdc9dfa397dfdbc9b4fdc",
+        "identical": true
+      },
+      {
+        "file": "tests/escaped_oracle.py",
+        "archive_sha256": "503ee69f2020aa119fab9c9a5bc865dfe0d042469c7e9cd7de22a3a635db062a",
+        "downloaded_sha256": "503ee69f2020aa119fab9c9a5bc865dfe0d042469c7e9cd7de22a3a635db062a",
+        "identical": true
+      },
+      {
+        "file": "tests/git_oracle.py",
+        "archive_sha256": "53ee9eede43403789046eaef0fb7c9f505be60f2dd9e7a246f3d4705918173c8",
+        "downloaded_sha256": "53ee9eede43403789046eaef0fb7c9f505be60f2dd9e7a246f3d4705918173c8",
+        "identical": true
+      },
+      {
+        "file": "tests/host_io.mjs",
+        "archive_sha256": "404880b46ba11e97ac6892e0a5995f20e3da3118e7547899bf17c46ffb4a05f9",
+        "downloaded_sha256": "404880b46ba11e97ac6892e0a5995f20e3da3118e7547899bf17c46ffb4a05f9",
+        "identical": true
+      },
+      {
+        "file": "tests/integration.mjs",
+        "archive_sha256": "20b7624efa2f45fdafcd5f453a1bd880fd4711cd1bcf1694e8df6f5e5aac83fd",
+        "downloaded_sha256": "20b7624efa2f45fdafcd5f453a1bd880fd4711cd1bcf1694e8df6f5e5aac83fd",
+        "identical": true
+      },
+      {
+        "file": "tests/oracle_cases.json",
+        "archive_sha256": "1fa573ea9d3af39e4812adcb9c97b3a0641565c74292dc5262526909207bec72",
+        "downloaded_sha256": "1fa573ea9d3af39e4812adcb9c97b3a0641565c74292dc5262526909207bec72",
+        "identical": true
+      },
+      {
+        "file": "tests/pathspec_options.mjs",
+        "archive_sha256": "b91b4bc66cec18e0649359ca8e2c5ddccea157ea45481cdc1d5dafd1035587a1",
+        "downloaded_sha256": "b91b4bc66cec18e0649359ca8e2c5ddccea157ea45481cdc1d5dafd1035587a1",
+        "identical": true
+      },
+      {
+        "file": "tests/registry_consumer.mbt.fixture",
+        "archive_sha256": "4addbdb561465ca891c6216e3259249503000d4b18af8b3450a28dc2290b2e46",
+        "downloaded_sha256": "4addbdb561465ca891c6216e3259249503000d4b18af8b3450a28dc2290b2e46",
+        "identical": true
+      },
+      {
+        "file": "tests/scenarios.mjs",
+        "archive_sha256": "afeeff7aeb3c23c85a3be80feadc6a99a0f29b414bf8b2e0a038ff99fd1350b7",
+        "downloaded_sha256": "afeeff7aeb3c23c85a3be80feadc6a99a0f29b414bf8b2e0a038ff99fd1350b7",
+        "identical": true
+      },
+      {
+        "file": "tests/verification.mjs",
+        "archive_sha256": "7eb8510b12cd25d702f43ff871652a4b1aef41e9a9fa9c7d34e26aaf9a39fd7b",
+        "downloaded_sha256": "7eb8510b12cd25d702f43ff871652a4b1aef41e9a9fa9c7d34e26aaf9a39fd7b",
+        "identical": true
+      },
+      {
+        "file": "THIRD_PARTY.md",
+        "archive_sha256": "dcaaabe5b9bbd59d58235a47591cec55167cb59e23dff2a94464769460a65130",
+        "downloaded_sha256": "dcaaabe5b9bbd59d58235a47591cec55167cb59e23dff2a94464769460a65130",
+        "identical": true
+      },
+      {
+        "file": "项目申报书.md",
+        "archive_sha256": "c8df15a35012e0bfb4092b9bd658de63e3a4eea2edc5adb8e5dc644149965c1b",
+        "downloaded_sha256": "c8df15a35012e0bfb4092b9bd658de63e3a4eea2edc5adb8e5dc644149965c1b",
+        "identical": true
+      }
+    ]
+  }
+}
