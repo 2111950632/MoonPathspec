@@ -10,7 +10,7 @@ if (existsSync(output) && lstatSync(output).isSymbolicLink()) throw new Error('R
 // Read all required inputs before replacing the previous successful package.
 const sources = new Map([
   ['moonpathspec-core.js', readFileSync(join(root, '_build/js/release/build/cmd/bridge/bridge.js'))],
-  ...['LICENSE','NOTICE','THIRD_PARTY.md','host.mjs','io.mjs','cli.mjs'].map(name => [name, readFileSync(join(root,name))]),
+  ...['LICENSE','NOTICE','THIRD_PARTY.md','MOONBIT_CORE_NOTICE','host.mjs','io.mjs','cli.mjs'].map(name => [name, readFileSync(join(root,name))]),
 ]);
 const metadata = JSON.parse(readFileSync(join(root,'package.json'),'utf8'));
 rmSync(output, { recursive: true, force: true });

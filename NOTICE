@@ -5,5 +5,13 @@ The compiled JavaScript distribution includes portions of the MoonBit standard
 library, copyright International Digital Economy Academy, under Apache-2.0.
 The accompanying LICENSE contains the Apache-2.0 terms.
 
+MOONBIT_CORE_NOTICE preserves the upstream standard-library NOTICE verbatim
+from the official SDK core version 0.10.22+124d61d05. It includes attribution
+and license terms for upstream components. Those component-specific terms
+apply only to components actually included in a build; retaining the complete
+notice does not assert that every listed component is present. Source and
+integrity details are recorded in THIRD_PARTY.md. Keep this file and
+MOONBIT_CORE_NOTICE with compiled distributions.
+
 Git is an independent verification tool and is not part of this distribution.
 No Git, bit, or other matcher implementation is copied into the production code.

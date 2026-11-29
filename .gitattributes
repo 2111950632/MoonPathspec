@@ -1,0 +1,2 @@
+# Preserve the SDK notice bytes used by the recorded SHA-256 on every platform.
+MOONBIT_CORE_NOTICE -text

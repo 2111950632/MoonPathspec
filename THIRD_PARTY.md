@@ -7,7 +7,7 @@ copied. Git terminology and specified behavior are used as compatibility facts.
 
 | Source | Use |
 |---|---|
-| [MoonBit core](https://github.com/moonbitlang/core), Apache-2.0 | Standard-library UTF-8, JSON and debugging; retain NOTICE with compiled distributions. |
+| [MoonBit core](https://github.com/moonbitlang/core), Apache-2.0 with component-specific notices | Standard-library UTF-8, JSON and debugging; retain NOTICE and MOONBIT_CORE_NOTICE with compiled distributions. |
 | [Git glossary](https://git-scm.com/docs/gitglossary#def_pathspec) | Public pathspec semantics and terminology. |
 | [Git](https://github.com/git/git), GPL-2.0 | An independently installed command-line oracle in tests. No implementation or upstream test files are redistributed. |
 | [bit](https://github.com/bit-vcs/bit) | Existing ecosystem baseline, inspected to describe overlap and net additions. No source copied or bundled. |
@@ -18,6 +18,32 @@ runtime does not depend on Git, Python, Node packages, bit, or a Git index.
 The optional Node.js CLI needs Node.js itself. Python and Git are only used by
 the independent verification suite. The Apache-2.0 project license does not
 relicense external standards, tools or their documentation.
+
+## Preserved MoonBit standard-library notices
+
+[MOONBIT_CORE_NOTICE](MOONBIT_CORE_NOTICE) is a byte-for-byte copy of
+`lib/core/NOTICE` from the official MoonBit SDK used for the local build:
+
+- Core manifest version: `0.10.22+124d61d05`.
+- Compiler: `moonc v0.10.22+124d61d05 (2026-11-19)`.
+- Build tool: `moon 0.1.20261119 (738607b)`.
+- Upstream: [moonbitlang/core](https://github.com/moonbitlang/core),
+  [upstream NOTICE](https://github.com/moonbitlang/core/blob/main/NOTICE);
+  SDK obtained through the [official MoonBit distribution](https://www.moonbitlang.com/download).
+- Copied and checked on 2026-11-29; SHA-256:
+  `a20a618afc132a32e340f567fc2fb4296cfbefda7284422b6085afcd394e478d`.
+
+The linked upstream branch can change; the checked-in bytes and hash identify
+the preserved SDK notice. It contains IDEA attribution and upstream component
+terms for fdlibm, v8, Go, musl/Arm and FreeBSD-derived code. We preserve the
+complete notice conservatively rather than claim that every listed component
+is linked into this project's compiled output. Component-specific terms apply
+only where the relevant component is actually included. The project license
+does not replace those terms. Revisit these notices when upgrading the SDK.
+
+Both the Mooncakes source package and the standalone Node distribution retain
+`LICENSE`, `NOTICE`, `THIRD_PARTY.md` and `MOONBIT_CORE_NOTICE`. Distribution
+verification requires these files and checks the preserved notice hash.
 
 ## Fixed Git compatibility references for 0.2.0
 
