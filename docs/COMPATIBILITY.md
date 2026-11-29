@@ -143,20 +143,21 @@ stable, terminating callback.
 
 ## Current verification status
 
-The [0.2.1 local record](../evidence/validation-0.2.1.json) passed 76 core
-cases on each JS/Wasm GC backend, 42 Node cases, 13 runnable examples, and 9
-own public-API cases per backend from the actual extracted package.
+The [0.2.2 local record](../evidence/validation-0.2.2.json) passed 76 core
+cases on each JS/Wasm GC backend, 50 Node cases, 13 runnable combinations,
+a native MoonBit library example on both backends, and 9 own public-API cases
+per backend from the actual extracted package. Both the stable 0.10.22 SDK
+(before the added release-candidate parser regressions) and the official
+1.0.0-rc1 compiler were checked; the final complete run used 1.0.0-rc1.
 
-[Native Linux Git 2.43.0 and 2.56.0 CI](https://github.com/2111950632/MoonPathspec/actions/runs/45589748234)
+[Native Linux Git 2.43.0 and 2.56.0 CI](https://github.com/2111950632/MoonPathspec/actions/runs/46256285470)
 passed **444 general + 362 extended cases for each version**. The extended
 report separately lists 6 Windows-only not_run cases, not passed cases. The
-[full Linux/Windows workflow](https://github.com/2111950632/MoonPathspec/actions/runs/45589748354)
-passed check, both backends, build, formatting/interface verification, Node,
-differential cases, package extraction and standalone distribution checks.
-Its Linux Git 2.56.1 passed 444 + 362; Windows Git 2.56.1 passed 444 + 361 and
-separately listed 7 POSIX-only not_run cases. The combined native matrix
-executes all 13 published examples on their applicable platforms. See the
-[compact CI record](../evidence/github-validation-0.2.1.json) and run artifacts.
+[full Linux/Windows workflow](https://github.com/2111950632/MoonPathspec/actions/runs/46256285408)
+passed check, both backends, build, formatting/interface verification, native
+examples, Node, differential cases, package extraction and standalone distribution.
+Its Linux Git 2.56.1 passed 444 + 362; Windows Git 2.56.1 passed 444 + 361,
+with 7 POSIX-only cases separately not_run. See the [compact CI record](../evidence/github-validation-0.2.2.json).
 
 The first native run exposed C-runtime binary prefixes and version-specific
 minimum signed integers; these were fixed using explicit platform/version

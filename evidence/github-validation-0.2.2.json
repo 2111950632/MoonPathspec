@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "kind": "native-git-and-two-platform-ci",
+  "client_date": "2026-11-29",
+  "version": "0.2.2",
+  "source_commit": "f9a0eba7e950668e81031cfd412324f201628641",
+  "repository": "https://github.com/2111950632/MoonPathspec",
+  "default_branch": "main",
+  "workflows": [
+    {
+      "id": 46256285408,
+      "name": "Check MoonPathspec",
+      "url": "https://github.com/2111950632/MoonPathspec/actions/runs/46256285408",
+      "source_commit": "f9a0eba7e950668e81031cfd412324f201628641",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141325522843,
+          "name": "validate (windows-latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/2111950632/MoonPathspec/actions/runs/46256285408/job/141325522843",
+          "toolchain": "moonc v1.0.0-rc1+3c0520448 (2026-11-26) ~\\.moon\\bin\\moonc.exe",
+          "differential_summaries": [
+            {
+              "status": "passed",
+              "total_cases": 444,
+              "compared_cases": 444,
+              "passed_cases": 444,
+              "failed_cases": 0,
+              "differential_cases": 444,
+              "differential_passed_cases": 444,
+              "platform": "windows",
+              "git_version": "git version 2.56.1.windows.1",
+              "fixture_sha256": "1fa573ea9d3af39e4812adcb9c97b3a0641565c74292dc5262526909207bec72"
+            },
+            {
+              "status": "passed",
+              "platform": "windows",
+              "total_cases": 368,
+              "compared_cases": 361,
+              "not_run_cases": 7,
+              "passed_cases": 361,
+              "failed_cases": 0,
+              "git_error_cases": 22
+            }
+          ],
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install MoonBit on Linux",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Install MoonBit on Windows",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check, build, test, compare with Git and consume real package",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record source counts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141325523152,
+          "name": "validate (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/2111950632/MoonPathspec/actions/runs/46256285408/job/141325523152",
+          "toolchain": "moonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc",
+          "differential_summaries": [
+            {
+              "status": "passed",
+              "total_cases": 444,
+              "compared_cases": 444,
+              "passed_cases": 444,
+              "failed_cases": 0,
+              "differential_cases": 444,
+              "differential_passed_cases": 444,
+              "platform": "posix",
+              "git_version": "git version 2.56.1",
+              "fixture_sha256": "38583d8ad0555bf97f80fb46fd8285103f17ed6cfcf8b714a7b0858f44f23413"
+            },
+            {
+              "status": "passed",
+              "platform": "posix",
+              "total_cases": 368,
+              "compared_cases": 362,
+              "not_run_cases": 6,
+              "passed_cases": 362,
+              "failed_cases": 0,
+              "git_error_cases": 15
+            }
+          ],
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install MoonBit on Linux",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install MoonBit on Windows",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Check, build, test, compare with Git and consume real package",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record source counts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46256285470,
+      "name": "POSIX Git compatibility",
+      "url": "https://github.com/2111950632/MoonPathspec/actions/runs/46256285470",
+      "source_commit": "f9a0eba7e950668e81031cfd412324f201628641",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141325522994,
+          "name": "Linux Git 2.43.0",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/2111950632/MoonPathspec/actions/runs/46256285470/job/141325522994",
+          "toolchain": "moonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc",
+          "differential_summaries": [
+            {
+              "status": "passed",
+              "total_cases": 444,
+              "compared_cases": 444,
+              "passed_cases": 444,
+              "failed_cases": 0,
+              "differential_cases": 444,
+              "differential_passed_cases": 444,
+              "platform": "posix",
+              "git_version": "git version 2.43.0",
+              "fixture_sha256": "38583d8ad0555bf97f80fb46fd8285103f17ed6cfcf8b714a7b0858f44f23413"
+            },
+            {
+              "status": "passed",
+              "platform": "posix",
+              "total_cases": 368,
+              "compared_cases": 362,
+              "not_run_cases": 6,
+              "passed_cases": 362,
+              "failed_cases": 0,
+              "git_error_cases": 18
+            }
+          ],
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record host and source versions",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install reference build dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install official MoonBit toolchain",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build pinned reference Git",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build MoonBit selection core",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compare general pathspec cases with reference Git",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compare escaped and mixed wildcard cases with reference Git",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141325523162,
+          "name": "Linux Git 2.56.0",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/2111950632/MoonPathspec/actions/runs/46256285470/job/141325523162",
+          "toolchain": "moonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc",
+          "differential_summaries": [
+            {
+              "status": "passed",
+              "total_cases": 444,
+              "compared_cases": 444,
+              "passed_cases": 444,
+              "failed_cases": 0,
+              "differential_cases": 444,
+              "differential_passed_cases": 444,
+              "platform": "posix",
+              "git_version": "git version 2.56.0",
+              "fixture_sha256": "38583d8ad0555bf97f80fb46fd8285103f17ed6cfcf8b714a7b0858f44f23413"
+            },
+            {
+              "status": "passed",
+              "platform": "posix",
+              "total_cases": 368,
+              "compared_cases": 362,
+              "not_run_cases": 6,
+              "passed_cases": 362,
+              "failed_cases": 0,
+              "git_error_cases": 15
+            }
+          ],
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record host and source versions",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install reference build dependencies",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install official MoonBit toolchain",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build pinned reference Git",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build MoonBit selection core",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compare general pathspec cases with reference Git",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compare escaped and mixed wildcard cases with reference Git",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tests": {
+    "core_each_backend": 76,
+    "node": 50,
+    "own_extracted_public_api_each_backend": 9,
+    "native_moonbit_example_backends": [
+      "js",
+      "wasm-gc"
+    ],
+    "escaped_examples": 13
+  },
+  "interpretation": "Fixed-version native Linux checks cover POSIX; Windows-only/POSIX-only not_run cases are not counted as passed on the other platform. Finite differential suites are not exhaustive proof.",
+  "resolved_failed_runs": [
+    {
+      "id": 46255660090,
+      "reason": "Official moonc 1.0.0-rc1 suffix was rejected by the host verification version parser; compiler/core tests had not started.",
+      "fix_commit": "f9a0eba7e950668e81031cfd412324f201628641"
+    }
+  ]
+}

@@ -4,14 +4,14 @@
   "version": "0.2.2",
   "client_date": "2026-11-29",
   "platform": "Windows x86_64",
-  "source_commit": "606c759c1900bb18e34b86a6a4f4f98d7ec9a8e2",
+  "source_commit": "f9a0eba7e950668e81031cfd412324f201628641",
   "verification": {
     "schema_version": 1,
-    "run_id": "a0288399-abaa-4467-b5b8-4baff1276c2a",
-    "started_at": "2026-11-29T11:02:50.989Z",
-    "updated_at": "2026-11-29T11:04:24.218Z",
+    "run_id": "e07476ca-2c24-46fd-b941-e39060113024",
+    "started_at": "2026-11-29T11:14:13.229Z",
+    "updated_at": "2026-11-29T11:15:51.063Z",
     "client_date": "2026-11-29",
-    "toolchain": "moon 0.1.20261119 (738607b 2026-11-19) ~\\Documents\\Codex\\2026-11-23\\moonbit-november\\toolchain-current\\bin\\moon.exe\nmoonc v0.10.22+124d61d05 (2026-11-19) ~\\Documents\\Codex\\2026-11-23\\moonbit-november\\toolchain-current\\bin\\moonc.exe\nmoonrun 0.1.20261119 (738607b 2026-11-19) ~\\Documents\\Codex\\2026-11-23\\moonbit-november\\toolchain-current\\bin\\moonrun.exe",
+    "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~\\Documents\\Codex\\2026-11-23\\moonbit-november\\toolchain-20261126\\bin\\moon.exe\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~\\Documents\\Codex\\2026-11-23\\moonbit-november\\toolchain-20261126\\bin\\moonc.exe\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~\\Documents\\Codex\\2026-11-23\\moonbit-november\\toolchain-20261126\\bin\\moonrun.exe",
     "steps": [
       {
         "step": "scripts/check-release.mjs",
@@ -74,7 +74,7 @@
         "exit_code": 0
       },
       {
-        "step": "scripts/check-consumer.py --moon C:\\Users\\Lenovo\\Documents\\Codex\\2026-11-23\\moonbit-november\\toolchain-current\\bin\\moon.exe",
+        "step": "scripts/check-consumer.py --moon C:\\Users\\Lenovo\\Documents\\Codex\\2026-11-23\\moonbit-november\\toolchain-20261126\\bin\\moon.exe",
         "exit_code": 0
       },
       {
@@ -99,7 +99,7 @@
       "failed": 0
     },
     "node": {
-      "passed": 47,
+      "passed": 50,
       "failed": 0
     },
     "escaped_examples": {
@@ -216,7 +216,18 @@
     }
   },
   "source_files": {
+    ".github/workflows/ci.yml": "c2867ae9889b7d46ef641845d712dd03cf67e2dd3688f8af33f82b1239e36382",
+    ".github/workflows/compatibility.yml": "7cf97d1e03fdc2e545c9a5d1ca20829d49c96fedffd039cafb2262ebdf293acb",
+    "MOONBIT_CORE_NOTICE": "a20a618afc132a32e340f567fc2fb4296cfbefda7284422b6085afcd394e478d",
     "cli.mjs": "cfe74bac16c5ea85691c26e2b15dbfe651e731d649cf31081bc65d1a3689aeb0",
+    "cmd/bridge/main.mbt": "805f59778d31867160d31294f09ba94ac8943bd9ad2b0713c298914d45950a45",
+    "cmd/bridge/moon.pkg": "d8f7e78e880622905ba4ced43ae7b7ddcbff576c6390d39c4301ac5676cefd0c",
+    "cmd/bridge/pkg.generated.mbti": "08dcd414a79ca29dc28d1f02e476b50489061dbd39a0f61f1a9ef9f7e7544e92",
+    "examples/api/main.mbt": "f734ecd300c7eb38d308282b507ea12284022f609a9bfb15c14e6cb93a76f1d5",
+    "examples/api/moon.pkg": "de4ca83ff2b6a4fee26aa4b615eba171192a66de01bc1b95a15e9a776c4c41e2",
+    "examples/api/pkg.generated.mbti": "add2aa457705acff01b218402fd0ca118575ecf82f433487e148c0ba343865c3",
+    "examples/ci-package/run.mjs": "9ddfe3ade440ad349feab01a1dc82b3767a7458ad6d64630e31b9f4c754fd14c",
+    "examples/escaped-pathspec/run.mjs": "3840fa74f6d6c86e2b66fe59bf6ee1186ef2997b21dcbd6e7e19d6b0ac708eed",
     "glob.mbt": "025736b6e2145bc7001b1cb91bf2ed3191836c7ab2ede0f7e91540ea7bdd9410",
     "glob_wbtest.mbt": "197829f4134bae928831cfde7d38f4e88442b08710f789ca828313ec1904e906",
     "host.mjs": "967be11516fe4db9f0b1d530857a589d689404c964cef268192d6c69bb2bda38",
@@ -224,25 +235,36 @@
     "model.mbt": "31c6d2381227b82bb5a1bc481b29481016702e8924165cb75ec546f6f36a1fa1",
     "moon.mod": "1785bff616d6011a8fd65554c710f36ec2fcc87fb452722812116bd544c70b6e",
     "moon.pkg": "37d23ac502480bbe3be72ebe979f5cb733b9fcff24efd741ebb44e24256b6464",
-    "MOONBIT_CORE_NOTICE": "a20a618afc132a32e340f567fc2fb4296cfbefda7284422b6085afcd394e478d",
     "parser.mbt": "5ddfa9efe3f66370ec549e8e7b8d3dbdadc2c8c33d298a691dd0e3e927d2f1cd",
     "parser_wbtest.mbt": "b98c4f4b2c497213cbf9619fc2d602af41c90977a98804196d8c479d3c734b73",
     "pkg.generated.mbti": "706bede577ff6e7c780189ba41126bbba0841b9afdd0b68818c613177d514cfb",
     "protocol.mbt": "2e475268ef9d83518eb0fbc257bbd2d88bd55a7563702a2cd6fe8a95c957c40f",
     "protocol_wbtest.mbt": "226b679ce8313f50db075e550abfdf029cda980aad413b40c56a5d20a434a5b3",
     "public_methods.mbt": "3860b5ed0c9051ef43bb1d35b21cc15c7b29793846f821ed507ac26ff2aee0e1",
+    "scripts/build-reference-git.sh": "187cd62cb4c59e9e90206338eb163dafbc534e49a11aa54dc44fdbbcb33af095",
+    "scripts/check-consumer.py": "5a1b0b1fbb897c815f986ea52f76d32089c26e0d2bc761c1ef128ee79eda199f",
+    "scripts/check-dist.mjs": "3fa1c3d671bfdbbad00328e8a4c2fa0a280b10a741f8744807d83a62e8995b8d",
+    "scripts/check-interface.mjs": "2d77a9bc57709a8c7b766177d339a21ce1297940836db8841b3852d20744a67f",
+    "scripts/check-release.mjs": "9238519d37a76c9a3a35cd0887b3664c6c62df042deafc0123e1f0c63c27439e",
+    "scripts/count-source.mjs": "640745f5349481759c044cad3b3b536eb366045bf405a3f8c14418c3b93cb4cb",
+    "scripts/package.mjs": "34f779e18f32923c08991abd153cf14e61448707df38a42348c64b8c4292cd6f",
+    "scripts/request.mjs": "34e10ca6e2904645abc1333fdcfe9a977b0fbf95b6188b45086821bc510d840d",
+    "scripts/toolchain-version.mjs": "45e0d48cb248d3b7e3ad867f576c58782e38ff1315d290ff5db89145713cf28a",
+    "scripts/verify.mjs": "0558c0115bf0abe5d8e4ceb6a9789013a3e1ed7413663f0986c41728f585accc",
     "selector.mbt": "e6d5b4930fbde1dc485488afb53480c02fcd651577d986bb4d2ebf35d6aab703",
     "selector_wbtest.mbt": "bb61176e10623fa7650ffd6382088f69624a970186ccf09190ef659972c0e10d",
-    "examples/api/main.mbt": "f734ecd300c7eb38d308282b507ea12284022f609a9bfb15c14e6cb93a76f1d5",
-    "examples/api/moon.pkg": "de4ca83ff2b6a4fee26aa4b615eba171192a66de01bc1b95a15e9a776c4c41e2",
-    "examples/api/pkg.generated.mbti": "add2aa457705acff01b218402fd0ca118575ecf82f433487e148c0ba343865c3",
-    "cmd/bridge/main.mbt": "805f59778d31867160d31294f09ba94ac8943bd9ad2b0713c298914d45950a45",
-    "cmd/bridge/moon.pkg": "d8f7e78e880622905ba4ced43ae7b7ddcbff576c6390d39c4301ac5676cefd0c",
-    "cmd/bridge/pkg.generated.mbti": "08dcd414a79ca29dc28d1f02e476b50489061dbd39a0f61f1a9ef9f7e7544e92"
+    "tests/distribution.mjs": "850eb3ef671c1ece67ecbf9300a4210744658241b66fdc9dfa397dfdbc9b4fdc",
+    "tests/escaped_oracle.py": "503ee69f2020aa119fab9c9a5bc865dfe0d042469c7e9cd7de22a3a635db062a",
+    "tests/git_oracle.py": "53ee9eede43403789046eaef0fb7c9f505be60f2dd9e7a246f3d4705918173c8",
+    "tests/host_io.mjs": "404880b46ba11e97ac6892e0a5995f20e3da3118e7547899bf17c46ffb4a05f9",
+    "tests/integration.mjs": "20b7624efa2f45fdafcd5f453a1bd880fd4711cd1bcf1694e8df6f5e5aac83fd",
+    "tests/pathspec_options.mjs": "b91b4bc66cec18e0649359ca8e2c5ddccea157ea45481cdc1d5dafd1035587a1",
+    "tests/scenarios.mjs": "afeeff7aeb3c23c85a3be80feadc6a99a0f29b414bf8b2e0a038ff99fd1350b7",
+    "tests/verification.mjs": "7eb8510b12cd25d702f43ff871652a4b1aef41e9a9fa9c7d34e26aaf9a39fd7b"
   },
   "independent_git_oracle": {
     "git-oracle": {
-      "report_sha256": "6eb0ef480ae99e785e2a83837a24d59cca905ef97035e9576e362c2465b9ef23",
+      "report_sha256": "b76acb5ef5914e8c0ae087b81b76a60b5d3118b7dee35efdc0e3cb38cd508f22",
       "summary": {
         "schema_version": 1,
         "kind": "independent-git-differential",
@@ -312,7 +334,7 @@
         "candidate_paths_sha256": "1e9ddc2e2ab22d6e73e068c374e0fca8442a50e8f69ac79028cabb5a68ec1600",
         "attributes_sha256": "da2cba19a543efeb38d38ee5e8bf352f56f662148241906aa89a078e7f6bf7d7",
         "oracle_results_sha256": "9e9f82264620be4bb12534757bd66e69fc074a00a31233cbff3fccab1890f93d",
-        "elapsed_seconds": 42.776,
+        "elapsed_seconds": 40.852,
         "paths": [
           "README.md",
           "root.txt",
@@ -785,12 +807,12 @@
       }
     },
     "escaped-oracle": {
-      "report_sha256": "6098fd2039d581b8ebd2627622451acef12d4f28e22d780096f316e3991cda5d",
+      "report_sha256": "60cd88dcf25cad9b9d53c54a5eb97d58d464734023c658f119aa8004b9d11763",
       "summary": {
         "schema_version": 1,
         "kind": "independent-escaped-pathspec-git-differential",
-        "run_id": "e02936fd-926e-4c1a-8cfb-893a9e7844f5",
-        "started_at": "2026-11-29T11:03:45.078527+00:00",
+        "run_id": "cdc948bd-b4be-40a1-aebc-0d13e3d03200",
+        "started_at": "2026-11-29T11:15:08.067692+00:00",
         "status": "passed",
         "passed": true,
         "seed": 20261125,
@@ -851,31 +873,36 @@
         "passed_cases": 361,
         "failed_cases": 0,
         "git_error_cases": 22,
-        "elapsed_seconds": 33.43,
-        "finished_at": "2026-11-29T11:04:18.508109+00:00"
+        "elapsed_seconds": 35.965,
+        "finished_at": "2026-11-29T11:15:44.033107+00:00"
       }
     }
   },
   "additional_local_audit": [
     {
       "name": "final-core-audit",
-      "scope": "Additional local Windows Git 2.56.0.windows.4 audit only; not native POSIX or Git 2.43 evidence.",
+      "git_version": "2.56.0.windows.4",
+      "patterns": 1330,
+      "candidates": 186,
+      "differences": 0,
       "report_sha256": "08da200e04fbe5a456f6311e14ac979103621b4aff88adfe3c3582ba73b5f256",
-      "summary": {
-        "patterns": 1330,
-        "paths": 186,
-        "git_version": "git version 2.56.0.windows.4"
-      }
+      "scope": "Additional Windows top raw audit; not native POSIX or Git 2.43 evidence."
     },
     {
       "name": "final-magic-audit",
-      "scope": "Additional local Windows Git 2.56.0.windows.4 audit only; not native POSIX or Git 2.43 evidence.",
+      "git_version": "2.56.0.windows.4",
+      "requests": 298,
+      "candidates": 6,
+      "differences": 0,
       "report_sha256": "6738125eeaf0f845e2ef101b2caf6de601087b73a58b6476c29c50277898ebf5",
-      "summary": {
-        "patterns": 298,
-        "paths": 6,
-        "git_version": "git version 2.56.0.windows.4"
-      }
+      "scope": "Additional local Windows Git magic/attribute audit only."
     }
-  ]
+  ],
+  "secondary_toolchain_validation": {
+    "scope": "Full suite before the prerelease-version parser regression was added",
+    "toolchain": "moon 0.1.20261119 (738607b 2026-11-19) ~\\Documents\\Codex\\2026-11-23\\moonbit-november\\toolchain-current\\bin\\moon.exe\nmoonc v0.10.22+124d61d05 (2026-11-19) ~\\Documents\\Codex\\2026-11-23\\moonbit-november\\toolchain-current\\bin\\moonc.exe\nmoonrun 0.1.20261119 (738607b 2026-11-19) ~\\Documents\\Codex\\2026-11-23\\moonbit-november\\toolchain-current\\bin\\moonrun.exe",
+    "node_tests": 47,
+    "verification_run_id": "a0288399-abaa-4467-b5b8-4baff1276c2a",
+    "passed": true
+  }
 }
