@@ -77,10 +77,12 @@ cases; top-mode Windows observations cannot be relabeled as a Linux run.
 
 ## Global settings and environment
 
-The public `PathspecOptions` record contains `literal`, `glob`, `noglob`, `icase`
-and `windows`. The library takes explicit values and never reads process
-environment variables. The JSON bridge accepts only these Boolean fields in
-`options`. `inspect` returns merged settings and each pattern's `prefix_length`.
+The public `PathspecOptions` record contains the Boolean fields `literal`,
+`glob`, `noglob`, `icase` and `windows`, plus the String field `git_version`.
+The library takes explicit values and never reads process environment variables.
+The JSON bridge accepts those five Booleans and `git_version` set to `2.43.0`
+or `2.56.0` in `options`; unknown fields and other value types are errors.
+`inspect` returns merged settings and each pattern's `prefix_length`.
 
 | Setting | Effect |
 | --- | --- |

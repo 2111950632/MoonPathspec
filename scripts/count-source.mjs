@@ -2,14 +2,16 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
-const groups={production:[],tests:[]};
+const groups={production:[],tests:[],examples:[]};
 function walk(dir){for(const item of readdirSync(dir,{withFileTypes:true})){
   if(['.git','_build','.mooncakes','node_modules','dist','evidence'].includes(item.name))continue;
   const path=join(dir,item.name);
   if(item.isDirectory())walk(path);
   else if(item.name.endsWith('.mbt')){
     const lines=readFileSync(path,'utf8').split(/\r?\n/); if(lines.at(-1)==='')lines.pop();
-    groups[/(?:_test|_wbtest)\.mbt$/.test(item.name)?'tests':'production'].push({file:relative(root,path).replaceAll('\\','/'),total:lines.length,nonblank_noncomment:lines.filter(x=>x.trim()&&!x.trimStart().startsWith('//')).length});
+    const name=relative(root,path).replaceAll('\\','/');
+    const group=name.startsWith('examples/')?'examples':/(?:_test|_wbtest)\.mbt$/.test(item.name)?'tests':'production';
+    groups[group].push({file:name,total:lines.length,nonblank_noncomment:lines.filter(x=>x.trim()&&!x.trimStart().startsWith('//')).length});
   }
 }}
 walk(root);

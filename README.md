@@ -60,7 +60,7 @@ Node 将四个 `GIT_*_PATHSPECS` 环境变量的原始字符串交给 MoonBit �
 
 PowerShell/Bash 应以单引号保护含特殊字符的规则，避免 shell 提前展开。API 中一个反斜线在 JSON 文本中写作 `\\`，shell 外层引号不是规则的一部分。cmd.exe 引号规则不同，可直接使用 JSON 输入文件。
 
-`--` 后全部视为规则；`--paths FILE` 默认按行读取，`--null-input` 改为 NUL 分隔，`--null` 输出 NUL 分隔结果；`--input -` 读取标准输入。严格 UTF-8 解码，非法字节不替换后继续匹配。退出码 `0` 为成功（包括空集），`2` 为调用、配置、输入或资源错误；失败不返回部分选择结果。
+`--` 后全部视为规则；`--paths FILE` 默认按行读取，`--null-input` 改为 NUL 分隔，`--null` 输出 NUL 分隔结果；`--input -` 读取标准输入。严格 UTF-8 解码，非法字节不替换后继续匹配。路径清单开头的合法 `U+FEFF` 文件名字符会保留；JSON 输入单独允许一个开头 UTF-8 BOM。退出码 `0` 为成功（包括空集），`2` 为调用、配置、输入、输出或资源错误；失败不返回部分选择结果。
 
 ## MoonBit API
 
@@ -80,6 +80,23 @@ let result = @moonpathspec.select(plan, [
 let reason = @moonpathspec.explain(plan, "vendor/a.mbt").unwrap()
 // reason.selected == false; reason.excluded_by == [1]
 ```
+
+仓库内提供可直接运行的 [MoonBit API 示例](examples/api/main.mbt)，同时演示局部转义、属性回调、排除与原因解释：
+
+```sh
+moon run examples/api --target js --deny-warn
+moon run examples/api --target wasm-gc --deny-warn
+```
+
+两个后端均输出：
+
+```text
+docs/a[draft].txt
+LICENSE
+docs/internal[draft].txt: excluded_by_pattern
+```
+
+示例自己核对选择结果和原因，偏离预期即失败；`npm run verify` 会运行两个后端。
 
 `compile(..., options={ ..default_pathspec_options(), glob: true })` 接受显式全局选项；`parse_pattern` 检查 magic，`ParsedPattern.prefix_length` 保留 `prefix:N` 字节长度。四态属性为 `Set`、`Unset`、`Unspecified`、`Value(String)`，由 `select(..., attribute=fn(path, name) { ... })` 查询。
 
