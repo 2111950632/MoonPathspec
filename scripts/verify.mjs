@@ -39,6 +39,7 @@ const steps=[
   [moon,['run','examples/api','--target','js','--deny-warn']],
   [moon,['run','examples/api','--target','wasm-gc','--deny-warn']],
   [process.execPath,['--test','tests/integration.mjs','tests/host_io.mjs','tests/scenarios.mjs','tests/pathspec_options.mjs','tests/distribution.mjs','tests/verification.mjs']],
+  [python,['tests/test_git_reference.py']],
   [python,['tests/git_oracle.py','--node',process.execPath,'--git',process.env.MOONPATHSPEC_GIT||'git']],
   [python,['tests/escaped_oracle.py','--node',process.execPath,'--git',process.env.MOONPATHSPEC_GIT||'git']],
   [process.execPath,['examples/escaped-pathspec/run.mjs']],

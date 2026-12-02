@@ -47,6 +47,7 @@ empty, NUL, absolute and `.`/`..` candidate components fail validation.
 | Raw path matching | Retain Git's exact-name and descendant comparison before wildcard evaluation. A raw name containing `[`, `*` or `?` can match itself as well as another name through wildcards. |
 | Default wildcards | Default `*` and `?` may consume directory separators. Current-directory preprocessing and path scope follow pathspec, not gitignore rules. |
 | Glob magic | Ordinary wildcard tokens do not consume `/`. Recursive star components, zero-directory `**/`, trailing `/**`, repeated stars and escaped separators follow the fixed Git matcher behavior. |
+| Literal lead-in and recursion | Git compares the fixed literal lead-in before matching the wildcard substring. In glob mode `x**/b` selects `xb` and `x/a/b`; an escaped, class or question-mark leader does not create the same substring boundary. Explicit `prefix:N`, exclusions and global modes retain their measured distinctions. |
 | Escapes | Backslash quotes the following byte during wildcard matching, including literal `[ ] ? *` mixed with active wildcards. An escape after a star is not a reason to reject the pattern. Literal magic instead treats the whole body literally. |
 | Character classes | Byte sets, negation, ranges, escaped members and C-locale POSIX classes follow Git. Unclosed or malformed classes and descending ranges retain raw-name fallback and Git's wildcard result; they do not become new compile errors. |
 | Magic | Short forms and optional delimiter; long top/literal/glob/icase/exclude/attr; repeated and empty words where accepted; unknown/conflicting magic errors. Escaped delimiters are scanned before attribute values are unescaped and validated. |
@@ -74,6 +75,12 @@ treatment; top and explicit `prefix:N` retain the body where the fixed baseline
 does so. Candidates remain repository paths with `/`. This mode is checked
 separately against Windows Git. Native Linux Git must verify POSIX non-top
 cases; top-mode Windows observations cannot be relabeled as a Linux run.
+
+The fixed-prefix recursion behavior is checked against Git's
+[pathspec matching entry](https://github.com/git/git/blob/v2.56.0/dir.c) and
+[wildmatch behavior](https://github.com/git/git/blob/v2.56.0/wildmatch.c), using
+independently written DP and native Git differential cases. The implementation
+does not copy Git code. See the [runnable input](../examples/recursive-prefix.json).
 
 ## Global settings and environment
 

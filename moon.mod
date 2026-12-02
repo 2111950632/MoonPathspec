@@ -1,6 +1,6 @@
 name = "2111950632/moonpathspec"
 
-version = "0.2.2"
+version = "0.2.3"
 
 readme = "README.md"
 

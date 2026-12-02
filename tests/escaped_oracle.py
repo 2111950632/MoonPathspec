@@ -15,6 +15,7 @@ import json
 import os
 from pathlib import Path
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -32,6 +33,23 @@ ATTRIBUTES = ("docs/** publish -generated kind=text\n"
               "docs/comma.txt kind=a,b\n"
               "assets/** -publish -generated kind=asset\n"
               "src/** !publish !generated kind=source\n")
+
+
+def resolve_reference_version(version):
+    """Map a measured stable Git family, never an unrelated version, to its target."""
+    match = re.fullmatch(
+        r"git version 2\.(43|56)\.(?:0|[1-9][0-9]*)"
+        r"(?:\.windows\.(?:0|[1-9][0-9]*))?",
+        version if isinstance(version, str) else "",
+    )
+    if match is None:
+        raise ValueError(
+            "Unsupported Git reference version: %r. This differential suite requires "
+            "stable Git 2.43.x or 2.56.x (including Git for Windows .windows.N builds); "
+            "use one of those references or run the pinned Linux compatibility CI."
+            % version
+        )
+    return "2." + match.group(1) + ".0"
 
 
 def digest(value):
@@ -158,6 +176,8 @@ def broad_paths(base, platform):
         "src/lib/f[o][o].txt", "src/lib/a?report.txt", "src/lib/a*report.txt",
         "docs/UPPER.TXT", "docs/lower.txt", "docs/sub/inner.txt", "docs/comma.txt",
     ]
+    # Fixed literal lead-in followed by recursion, including UTF-8 byte prefixes.
+    extra.extend(['x/a/b', 'xa/b', 'x/b', 'xb', 'x/a/cb', 'x/a/c/b', 'src/a/b', 'srcb', 'src/b', '中文/a/b', '中文a/b', '中文b', 'other/b'])
     if platform == "posix":
         # These are real POSIX index names. Never feed them to Windows Git.
         extra.extend(["docs/back\\slash.txt", "docs/trail\\",
@@ -224,6 +244,31 @@ def fixed_cases(platform):
         options={"literal": True, "glob": True})
     add("global-conflicting-glob-noglob", ["docs/*"],
         options={"glob": True, "noglob": True})
+
+    # Independently measured fixed-prefix/recursive-star regressions.
+    # Expectations still come from the real reference Git on every run.
+    add('fixed-prefix-double-star', [':(top,glob)x**/b'])
+    add('fixed-prefix-triple-star', [':(top,glob)x***/b'])
+    add('fixed-prefix-trailing-recursive', [':(top,glob)x**'])
+    add('fixed-prefix-escaped-slash', [':(top,glob)x**\\/b'])
+    add('fixed-prefix-single-star', [':(top,glob)x*/b'])
+    add('fixed-prefix-default-mode', [':(top)x**/b'])
+    add('fixed-prefix-icase', [':(top,glob,icase)X**/B'])
+    add('fixed-prefix-global-glob', [':(top)x**/b'], options={'glob': True})
+    add('fixed-prefix-global-icase', [':(top,glob)X**/B'], options={'icase': True})
+    add('fixed-prefix-literal', [':(top,literal)x**/b'])
+    add('fixed-prefix-escaped-leader', [':(top,glob)\\x**/b'])
+    add('fixed-prefix-class-leader', [':(top,glob)[x]**/b'])
+    add('fixed-prefix-question-leader', [':(top,glob)?**/b'])
+    add('fixed-prefix-prior-star', [':(top,glob)x*?**/b'])
+    add('fixed-prefix-protected-0', [':(top,glob,prefix:0)x**/b'])
+    add('fixed-prefix-protected-1', [':(top,glob,prefix:1)x**/b'])
+    add('fixed-prefix-protected-2', [':(top,glob,prefix:2)x**/b'])
+    add('fixed-prefix-protected-utf8-partial', [':(top,glob,prefix:1)中文**/b'])
+    add('fixed-prefix-protected-utf8-full', [':(top,glob,prefix:6)中文**/b'])
+    add('fixed-prefix-utf8', [':(top,glob)中文**/b'])
+    add('fixed-prefix-exclude', [':(top,glob)x**/b', ':(top,glob,exclude)x/a/**'])
+    add('fixed-prefix-navigation', [':(glob)../x**/b'], prefix='src')
 
     # An actual POSIX argv is essential here. On Windows these must be not_run;
     # top normalization is not substituted and called equivalent execution.
@@ -360,11 +405,12 @@ def main():
     try:
         version = subprocess.run([args.git, "--version"], capture_output=True, timeout=15,
                                  check=True).stdout.decode().strip()
+        report["git_version"] = version
+        reference_version = resolve_reference_version(version)
         native = "windows" if os.name == "nt" or ".windows" in version.lower() else "posix"
         platform = native if args.platform == "auto" else args.platform
         if platform != native:
             raise RuntimeError("--platform cannot turn native %s Git into %s Git" % (native, platform))
-        reference_version = "2.43.0" if version.startswith("git version 2.43.") else "2.56.0"
         node_version = subprocess.run([args.node, "--version"], capture_output=True,
                                       timeout=15, check=True).stdout.decode().strip()
         report.update({"git_version": version, "node_version": node_version,

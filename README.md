@@ -16,7 +16,7 @@ MoonBit 原生 Git pathspec 文件集合选择引擎。面向构建、打包、�
 
 ## 安装与运行
 
-源码运行需 [MoonBit](https://www.moonbitlang.com/download)（moonc >= 0.10.22）及 Node.js >= 20。独立对照验证另需 Python >= 3.9 与 Git，无第三方 Python/npm 运行依赖。
+源码运行需 [MoonBit](https://www.moonbitlang.com/download)（moonc >= 0.10.22）及 Node.js >= 20。独立对照验证另需 Python >= 3.9 及稳定 Git 2.43.x 或 2.56.x（支持官方 Git for Windows `.windows.N` 构建），无第三方 Python/npm 运行依赖。
 
 ```sh
 git clone https://github.com/2111950632/MoonPathspec.git
@@ -38,6 +38,14 @@ node examples/ci-package/run.mjs
 
 [13 个转义组合案例](examples/escaped-pathspec/README.md)涵盖字面 `[ ] ? *` 与通配混用、literal/glob/exclude、prefix/top/attr、未闭合字符类、原文精确匹配及 Windows 预处理。每例列出完整输入、独立预期、选择结果与解释；研究预期、实现运行通过和独立 Git 对照状态分开记录。
 
+新增[递归前缀案例](examples/recursive-prefix.json)：
+
+```sh
+node cli.mjs --input examples/recursive-prefix.json --json
+```
+
+规则 `:(top,glob)x**/b` 对 `x/a/b`、`xa/b`、`x/b`、`xb`、`other/b` 选择前四个。Git 在固定字面前缀之后匹配通配部分，因此这个合法组合既能跨目录，也能选择 `xb`；用字符类 `[x]**/b` 或转义 `\x**/b` 起头时行为不同，已有独立对照回归。
+
 [CI 发布清单案例](examples/ci-package/README.md)模拟按发布/生成/渠道属性选择文件、排除测试与私有目录并附加许可证。两个案例集都是自编工作流，不宣称已被外部构建系统采用。
 
 ## 命令行、路径模式与全局设置
@@ -58,9 +66,11 @@ node cli.mjs --help
 
 Node 将四个 `GIT_*_PATHSPECS` 环境变量的原始字符串交给 MoonBit 解释。优先级为显式 CLI 字段、JSON `options` 字段、环境变量；未知字段、非法类型/布尔值和冲突返回错误。库 API 本身不读取进程环境。详见[全局设置规范](docs/COMPATIBILITY.md#global-settings-and-environment)。
 
+接入 Git 的候选清单应来自原始 `git ls-files -z` 输出，并配合 `--paths` 和 `--null-input`；普通非 `-z` 输出可能引用或转义文件名，不应直接作为原始路径。接收方需要保留特殊文件名时使用 `--null` 输出。
+
 PowerShell/Bash 应以单引号保护含特殊字符的规则，避免 shell 提前展开。API 中一个反斜线在 JSON 文本中写作 `\\`，shell 外层引号不是规则的一部分。cmd.exe 引号规则不同，可直接使用 JSON 输入文件。
 
-`--` 后全部视为规则；`--paths FILE` 默认按行读取，`--null-input` 改为 NUL 分隔，`--null` 输出 NUL 分隔结果；`--input -` 读取标准输入。严格 UTF-8 解码，非法字节不替换后继续匹配。路径清单开头的合法 `U+FEFF` 文件名字符会保留；JSON 输入单独允许一个开头 UTF-8 BOM。退出码 `0` 为成功（包括空集），`2` 为调用、配置、输入、输出或资源错误；失败不返回部分选择结果。
+`--` 后全部视为规则；`--paths FILE` 默认按行读取，`--null-input` 改为 NUL 分隔，`--null` 输出 NUL 分隔结果；`--input -` 读取标准输入。严格 UTF-8 解码，非法字节不替换后继续匹配。四类文件参数不接受空字符串；空 `--prefix` 仍表示仓库根。路径清单开头的合法 `U+FEFF` 文件名字符会保留；JSON 输入单独允许一个开头 UTF-8 BOM。退出码 `0` 为成功（包括空集），`2` 为调用、配置、输入、输出或资源错误；失败不返回部分选择结果。
 
 ## MoonBit API
 
@@ -119,6 +129,8 @@ API 使用 UTF-8 字符串及规范仓库相对文件路径，保留输入顺序
 ```sh
 npm run verify
 ```
+
+本地扩展对照只自动识别稳定 Git 2.43.x/2.56.x；其他版本或未知供应商/预发布标识会给出明确错误，避免默认为 2.56 造成误判。CI 仍使用校验和固定的 2.43.0 与 2.56.0。
 
 完整验证包括检查、构建、JS/Wasm GC 核心测试、格式与接口核对、Node 命令行/案例/分发测试、独立 Git 对照、真实打包解压消费和源码树外分发运行。`MOONPATHSPEC_MOON`、`MOONPATHSPEC_PYTHON`、`MOONPATHSPEC_GIT` 可指定工具。每个对照结果必须记录实际 Git 版本与路径模式，Linux 的精确非 top 转义对照须由原生 Linux Git 执行。
 

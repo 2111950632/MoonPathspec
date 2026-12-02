@@ -2,7 +2,7 @@
 import { invoke } from './host.mjs';
 import { readText } from './io.mjs';
 
-const help = `MoonPathspec 0.2.2
+const help = `MoonPathspec 0.2.3
 Usage: node cli.mjs [select|explain|inspect] [options] -- PATTERN...
   --input FILE       JSON request manifest (use - for stdin)
   --paths FILE       UTF-8 file of candidate paths, one per line
@@ -53,13 +53,16 @@ function run() {
     const arg = args[i];
     if (arg === '--') { patterns.push(...args.slice(i + 1)); break; }
     if (arg === '--help') { process.stdout.write(help); return; }
-    if (arg === '--version') { process.stdout.write('0.2.2\n'); return; }
+    if (arg === '--version') { process.stdout.write('0.2.3\n'); return; }
     if (modeFlags.has(arg)) {
       const [name, value] = modeFlags.get(arg);
       cliOptions[name] = value;
     } else if (['--input','--paths','--attributes','--limits','--prefix','--path','--path-mode','--git-version'].includes(arg)) {
       if (i + 1 >= args.length) throw new Error(`Missing value for ${arg}`);
       const value = args[++i];
+      if (['--input', '--paths', '--attributes', '--limits'].includes(arg) && value === '') {
+        throw new Error(`Empty file path for ${arg}`);
+      }
       if (arg === '--input') input = value;
       else if (arg === '--paths') pathsFile = value;
       else if (arg === '--attributes') attrsFile = value;

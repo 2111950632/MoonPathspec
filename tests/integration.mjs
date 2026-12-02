@@ -44,6 +44,11 @@ test('default wildcard crosses slash, glob wildcard does not', () => {
   assert.deepEqual(json([...args,'doc/*.jpg']).data.selected,['doc/a.jpg','doc/sub/b.jpg']);
   assert.deepEqual(json([...args,':(glob)doc/*.jpg']).data.selected,['doc/a.jpg']);
 });
+test('recursive-star example retains Git behavior after a literal prefix', () => {
+  const result = json(['--input', 'examples/recursive-prefix.json']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(result.data.selected, ['x/a/b', 'xa/b', 'x/b', 'xb']);
+});
 test('CRLF path input and NUL output are host I/O only', () => temporary(dir => {
   const path = join(dir,'list'); writeFileSync(path,'a.mbt\r\nb.txt\r\n');
   const r = cli(['--paths',path,'--null','--','*.mbt']);
@@ -65,6 +70,24 @@ test('raw invalid UTF-8 is rejected before decoding to a replacement character',
 }));
 test('argument errors and competing stdin readers fail clearly', () => {
   for(const args of [['--prefix'],['--unknown'],['--input','-','--paths','-']]) assert.equal(cli(args,'{}').status,2);
+});
+test('empty file arguments fail instead of silently bypassing input or configuration', () => {
+  for (const flag of ['--input', '--paths', '--attributes', '--limits']) {
+    const plain = cli([flag, '', '--path', 'a']);
+    assert.equal(plain.status, 2, flag);
+    assert.equal(plain.stdout, '');
+    assert.ok(plain.stderr.includes(`Empty file path for ${flag}`), plain.stderr);
+    const structured = cli(['--json', flag, '', '--path', 'a']);
+    assert.equal(structured.status, 2, flag);
+    assert.equal(structured.stderr, '');
+    const response = JSON.parse(structured.stdout);
+    assert.equal(response.error.code, 'host_error');
+    assert.ok(response.error.message.includes(flag), response.error.message);
+    assert.deepEqual(response.selected, []);
+  }
+  const rootPrefix = cli(['--prefix', '', '--path', 'src/a']);
+  assert.equal(rootPrefix.status, 0, rootPrefix.stderr);
+  assert.equal(rootPrefix.stdout, 'src/a\n');
 });
 test('unknown core fields and attribute value types are rejected', () => {
   for(const data of [{patterns:[],paths:[],typo:true},{patterns:[],paths:['a'],attributes:{a:{bad:42}}}]) {
