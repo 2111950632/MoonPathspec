@@ -177,13 +177,14 @@ settings and retained in regressions. The complete public target remains the
 endpoint. A finite suite is evidence for recorded inputs and versions, not a
 proof of every possible pathspec or every Git command.
 
-[Mooncakes 0.2.2 publication and actual download](../evidence/mooncakes-validation-0.2.2.json)
-passed: a fresh independent consumer ran 9 API cases per backend, and the
+[Mooncakes 0.2.3 publication and actual download](../evidence/mooncakes-validation-0.2.3.json)
+passed: a fresh independent consumer ran 10 API cases per backend, and the
 native MoonBit example also ran on both backends from the downloaded dependency.
-All 91 files in the immutable published archive were byte-identical to the real
-registry download, including sources, manifests, examples, CLI and legal notices.
-Later repository-only documentation updates do not alter that archive.
-Historical 0.2.1/0.2.0/0.1.x evidence retains its original scope. Package extraction,
-actual registry download and organizer review are distinct claims. Any remaining
-legal-syntax gap must be fixed rather than converted to a permanent profile
-exclusion.
+After the documented JS release build, the downloaded CLI selected the fixed-prefix
+example correctly and rejected an empty limits filename with exit 2.
+All 97 files in the immutable published archive were byte-identical to the registry
+download. Later repository-only documentation updates do not alter that archive.
+Historical 0.2.2/0.2.1/0.2.0/0.1.x evidence retains its original scope. Package
+extraction, actual registry download and organizer review are distinct claims.
+Any remaining legal-syntax gap must be fixed rather than converted to a
+permanent profile exclusion.
