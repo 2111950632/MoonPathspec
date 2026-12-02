@@ -150,21 +150,26 @@ stable, terminating callback.
 
 ## Current verification status
 
-The [0.2.2 local record](../evidence/validation-0.2.2.json) passed 76 core
-cases on each JS/Wasm GC backend, 50 Node cases, 13 runnable combinations,
-a native MoonBit library example on both backends, and 9 own public-API cases
-per backend from the actual extracted package. Both the stable 0.10.22 SDK
-(before the added release-candidate parser regressions) and the official
-1.0.0-rc1 compiler were checked; the final complete run used 1.0.0-rc1.
+The [0.2.3 local record](../evidence/validation-0.2.3.json) passed 80 core
+cases on each JS/Wasm GC backend, 52 Node cases, 4 Python reference-guard groups,
+13 escaped combinations and the fixed-prefix CLI example, a native MoonBit
+example on both backends, and 10 own API cases per backend from the extracted package.
+The complete run used the official 1.0.0-rc1 compiler; the minimum remains stable 0.10.22.
 
-[Native Linux Git 2.43.0 and 2.56.0 CI](https://github.com/2111950632/MoonPathspec/actions/runs/46256285470)
-passed **444 general + 362 extended cases for each version**. The extended
-report separately lists 6 Windows-only not_run cases, not passed cases. The
-[full Linux/Windows workflow](https://github.com/2111950632/MoonPathspec/actions/runs/46256285408)
-passed check, both backends, build, formatting/interface verification, native
-examples, Node, differential cases, package extraction and standalone distribution.
-Its Linux Git 2.56.1 passed 444 + 362; Windows Git 2.56.1 passed 444 + 361,
-with 7 POSIX-only cases separately not_run. See the [compact CI record](../evidence/github-validation-0.2.2.json).
+[Native Linux Git 2.43.0 and 2.56.0 CI](https://github.com/2111950632/MoonPathspec/actions/runs/46889756097)
+passed **444 general + 384 extended cases for each version**. The 390-case
+extended suite includes 22 new fixed-prefix regressions; 6 Windows-only cases
+are separately not_run on Linux. The [Linux/Windows workflow](https://github.com/2111950632/MoonPathspec/actions/runs/46889755803)
+passed check, both backends, build, formatting/interface verification, examples,
+Node, Python guards, differential cases, package extraction and distribution.
+Windows Git 2.56.1 passed 444 + 383, with 7 POSIX-only cases not_run. See the
+[compact CI record](../evidence/github-validation-0.2.3.json).
+
+The extended runner recognizes stable Git 2.43.x/2.56.x and official Windows
+build suffixes. Other families or unrecognized vendor/prerelease identifiers
+fail explicitly before an index is created, rather than being mislabeled 2.56.
+Actual patch versions remain recorded; the two compatibility CI builds stay
+fixed at 2.43.0 and 2.56.0.
 
 The first native run exposed C-runtime binary prefixes and version-specific
 minimum signed integers; these were fixed using explicit platform/version
