@@ -134,7 +134,7 @@ npm run verify
 
 完整验证包括检查、构建、JS/Wasm GC 核心测试、格式与接口核对、Node 命令行/案例/分发测试、独立 Git 对照、真实打包解压消费和源码树外分发运行。`MOONPATHSPEC_MOON`、`MOONPATHSPEC_PYTHON`、`MOONPATHSPEC_GIT` 可指定工具。每个对照结果必须记录实际 Git 版本与路径模式，Linux 的精确非 top 转义对照须由原生 Linux Git 执行。
 
-打包解压消费不等于 Mooncakes 网络下载；两者分别记录。验证启动即失效旧成功状态，失败停止。源码计数将生产与测试分开，不作为组委会认证代码量。当前数量与状态见[本版验证记录](evidence/validation-0.2.2.json)，旧版数据不累加为本轮完成数量。
+打包解压消费不等于 Mooncakes 网络下载；两者分别记录。验证启动即失效旧成功状态，失败停止。源码计数将生产与测试分开，不作为组委会认证代码量。当前数量与状态见[本版验证记录](evidence/validation-0.2.3.json)，旧版数据不累加为本轮完成数量。
 
 ## 结构与开源
 
