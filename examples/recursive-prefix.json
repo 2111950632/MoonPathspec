@@ -1,0 +1,4 @@
+{
+  "patterns": [":(top,glob)x**/b"],
+  "paths": ["x/a/b", "xa/b", "x/b", "xb", "other/b"]
+}

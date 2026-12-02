@@ -17,6 +17,19 @@ fn glob_test_match(
 }
 
 ///|
+test "glob: pathspec wildcard origin differs from a raw glob origin" {
+  let raw = compile_glob("x**/b", true).unwrap()
+  let pathspec = compile_glob("x**/b", true, wildcard_origin=1).unwrap()
+  for path in ["x/a/b", "xb"] {
+    assert_false(run_glob(raw, path, false, 10000).unwrap().matched)
+    assert_true(run_glob(pathspec, path, false, 10000).unwrap().matched)
+  }
+  let escaped_slash = compile_glob("x**\\/b", true, wildcard_origin=1).unwrap()
+  assert_true(run_glob(escaped_slash, "x/a/b", false, 10000).unwrap().matched)
+  assert_false(run_glob(escaped_slash, "xb", false, 10000).unwrap().matched)
+}
+
+///|
 test "glob: compact character sets retain every byte and charge before allocation" {
   let bytes = Bytes::from_array(Array::makei(255, i => (i + 1).to_byte())[:])
   for n = 1; n < 256; n = n + 1 {

@@ -83,6 +83,28 @@ fn ps_normalize_prefix(prefix : String) -> Result[String, String] {
 }
 
 ///|
+// Git compares the initial raw literal bytes separately before its wildcard
+// call (dir.c git_fnmatch). Recursive-star boundaries use that remaining
+// substring's origin. An escaped byte ends this raw prefix; prefix:N can
+// explicitly protect more bytes, including a UTF-8 codepoint fragment.
+fn ps_wildcard_origin(body : String, protected_prefix : Int32) -> Int32 {
+  let bytes = @utf8.encode(body[:])
+  let mut plain = 0
+  while plain < bytes.length() &&
+        bytes[plain] != b'*' &&
+        bytes[plain] != b'?' &&
+        bytes[plain] != b'[' &&
+        bytes[plain] != b'\\' {
+    plain += 1
+  }
+  if plain < protected_prefix {
+    protected_prefix
+  } else {
+    plain
+  }
+}
+
+///|
 // Keep the caller's prefix separate: icase must not case-fold that prefix.
 fn ps_resolve(
   prefix : String,
@@ -257,6 +279,7 @@ pub fn compile(
         } else {
           protected_prefix
         },
+        wildcard_origin=ps_wildcard_origin(body, protected_prefix),
       ) {
       Ok(value) => value
       Err(error) =>

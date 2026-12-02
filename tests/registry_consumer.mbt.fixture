@@ -207,3 +207,19 @@ test "registry public reference version preserves Git 2.43 integer errors" {
   let output = @moonpathspec.dispatch(request.stringify())
   assert_eq(registry_field(@json.parse(output[:]), "exit_code"), Json(2))
 }
+
+///|
+test "registry pathspec recursion starts after the initial fixed literal bytes" {
+  let paths = ["x/a/b", "xa/b", "x/b", "xb", "other/b"]
+  let plan = @moonpathspec.compile([":(top,glob)x**/b"]).unwrap()
+  assert_eq(@moonpathspec.select(plan, paths).unwrap().selected, [
+    "x/a/b", "xa/b", "x/b", "xb",
+  ])
+  let escaped = @moonpathspec.compile([":(top,glob)\\x**/b"]).unwrap()
+  assert_eq(@moonpathspec.select(escaped, paths).unwrap().selected, ["xa/b", "x/b"])
+  let utf8 = @moonpathspec.compile([":(top,glob,prefix:1)中文**/b"]).unwrap()
+  assert_eq(
+    @moonpathspec.select(utf8, ["中文/a/b", "中文b", "other/b"]).unwrap().selected,
+    ["中文/a/b", "中文b"],
+  )
+}

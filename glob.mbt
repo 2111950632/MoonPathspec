@@ -38,6 +38,7 @@ fn compile_glob(
   pathname : Bool,
   state_budget~ : Int32 = 65536,
   protected_prefix~ : Int32 = 0,
+  wildcard_origin~ : Int32 = 0,
 ) -> Result[GlobProgram, ParseError] {
   let bytes = @utf8.encode(pattern[:])
   if bytes.length() > 65536 {
@@ -97,7 +98,12 @@ fn compile_glob(
         i += 1
       }
       let count = i - start
-      let left_boundary = start == 0 || bytes[start - 1].to_int() == 47
+      // A pathspec can compare its fixed prefix before invoking wildmatch.
+      // The first wildcard then starts a new matcher substring, even when its
+      // preceding literal byte is not '/'. Keep raw-glob callers at origin 0.
+      let left_boundary = start == wildcard_origin ||
+        start == 0 ||
+        bytes[start - 1].to_int() == 47
       let right_boundary = i == bytes.length() || bytes[i].to_int() == 47
       let escaped_slash = i + 1 < bytes.length() &&
         bytes[i].to_int() == 92 &&

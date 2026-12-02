@@ -552,3 +552,92 @@ test "attribute callbacks cannot truncate the in-flight candidate snapshot" {
   assert_eq(result.decisions.map(d => d.path), ["a", "b"])
   assert_eq(paths, [])
 }
+
+///|
+// Independent native Git 2.56.0.windows.4 virtual-index observations are
+// retained by the fixed-prefix differential cases. These exercise the public
+// pathspec call's literal-prefix handling, rather than raw wildmatch alone.
+test "fixed literal prefix starts the recursive wildcard substring" {
+  let paths = ["x/a/b", "xa/b", "x/b", "xb", "x/a/c/b", "other/b"]
+  let expected = ["x/a/b", "xa/b", "x/b", "xb", "x/a/c/b"]
+  for pattern in [":(top,glob)x**/b", ":(top,glob)x***/b"] {
+    assert_eq(
+      selector_result(selector_plan([pattern]), paths).selected,
+      expected,
+    )
+  }
+  assert_eq(
+    selector_result(selector_plan([":(top,glob)x**"]), paths).selected,
+    expected,
+  )
+  for pattern in [":(top)x**/b", ":(top,glob)x**\\/b"] {
+    assert_eq(selector_result(selector_plan([pattern]), paths).selected, [
+      "x/a/b", "xa/b", "x/b", "x/a/c/b",
+    ])
+  }
+  for pattern in [":(top,glob)x*/b", ":(top,glob)\\x**/b", ":(top,glob)[x]**/b"] {
+    assert_eq(selector_result(selector_plan([pattern]), paths).selected, [
+      "xa/b", "x/b",
+    ])
+  }
+  assert_eq(
+    selector_result(selector_plan([":(top,literal)x**/b"]), paths).selected,
+    [],
+  )
+}
+
+///|
+test "recursive fixed prefixes compose with icase globals navigation and exclusion" {
+  let paths = ["x/a/b", "xa/b", "x/b", "xb", "x/a/c/b", "other/b"]
+  let expected = ["x/a/b", "xa/b", "x/b", "xb", "x/a/c/b"]
+  assert_eq(
+    selector_result(selector_plan([":(top,glob,icase)X**/B"]), paths).selected,
+    expected,
+  )
+  let global_glob = compile([":(top)x**/b"], options={
+    ..default_pathspec_options(),
+    glob: true,
+  }).unwrap()
+  assert_eq(selector_result(global_glob, paths).selected, expected)
+  let global_icase = compile([":(top,glob)X**/B"], options={
+    ..default_pathspec_options(),
+    icase: true,
+  }).unwrap()
+  assert_eq(selector_result(global_icase, paths).selected, expected)
+  assert_eq(
+    selector_result(selector_plan([":(glob)../x**/b"], prefix="src"), paths).selected,
+    expected,
+  )
+  assert_eq(
+    selector_result(
+      selector_plan([":(top,glob)x**/b", ":(top,glob,exclude)x/a/**"]),
+      paths,
+    ).selected,
+    ["xa/b", "x/b", "xb"],
+  )
+}
+
+///|
+test "recursive wildcard origin keeps explicit byte prefixes including partial UTF8" {
+  let paths = ["中文/a/b", "中文a/b", "中文b", "other/b"]
+  for n = 0; n <= 6; n = n + 1 {
+    let pattern = ":(top,glob,prefix:\{n})中文**/b"
+    assert_eq(selector_result(selector_plan([pattern]), paths).selected, [
+      "中文/a/b", "中文a/b", "中文b",
+    ])
+  }
+  assert_eq(
+    selector_result(selector_plan([":(top,glob,prefix:2)x**/b"]), [
+      "x/a/b", "xa/b", "xb",
+    ]).selected,
+    [],
+  )
+  let limited = selector_plan([":(top,glob)x**/b"], limits={
+    ..default_limits(),
+    max_match_steps: 1,
+  })
+  assert_eq(
+    selector_select_error(limited, ["x/a/b"]).code,
+    "match_budget_exceeded",
+  )
+}
